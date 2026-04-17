@@ -1,0 +1,10 @@
+numpy
+chromadb
+rich
+textual
+asyncio
+fastapi
+uvicorn
+python-multipart
+openai
+httpx

@@ -1,0 +1,8 @@
+﻿venv/
+venv_312/
+.agent/
+__pycache__/
+*.pyc
+data/
+.pytest_cache/
+.DS_Store
