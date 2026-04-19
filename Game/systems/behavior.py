@@ -62,12 +62,6 @@ class BehaviorSystem:
              agent.current_intention = "IDLE"
              agent.target_pos = list(agent.pos)
              
-        elif agent.current_intention == "DRINK_WATER":
-             # Legacy fallback: refill thirst directly
-             agent.thirst = 100.0
-             agent.current_intention = "IDLE"
-             agent.target_pos = list(agent.pos)
-             
         elif agent.current_intention == "BUY_BREAD":
              bus.emit("AGENT_AT_ALMACEN", {"agent": agent, "type": "BUY"})
         

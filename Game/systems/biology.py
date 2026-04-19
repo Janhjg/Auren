@@ -17,13 +17,13 @@ class BiologySystem:
             agent.hunger -= HUNGER_DRAIN
             if agent.hunger <= 0:
                 agent.hunger = 0
-                agent.hp -= 0.25 # Starvation
+                agent.hp -= 0.10 # Reduced for v7.5 (Grace period ~1 day)
 
             # 2. Thirst Drain
             agent.thirst -= WATER_DRAIN
             if agent.thirst <= 0:
                 agent.thirst = 0
-                agent.hp -= 0.5 # Dehydration
+                agent.hp -= 0.20 # Reduced for v7.5 (Grace period ~12 hours)
 
             # 3. Energy Cycle
             if not agent.is_awake:

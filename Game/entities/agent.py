@@ -54,6 +54,9 @@ class Agent:
         self.current_intention = "IDLE"
         self.target_pos = list(home_pos)
         
+        # Telemetry v9.0: Atomic Time Tracking
+        self.activity_log = {} # Records ticks spent per intention
+        
         # Individual variability
         if self.guild in ["REY", "NOBLE"]:
              self.hunger_threshold = 50.0
@@ -68,6 +71,9 @@ class Agent:
     
     @property
     def total_investment_bread(self): return len(self.investment_bread)
+
+    @property
+    def total_consumption_bread(self): return len(self.consumption_items)
 
     def to_dict(self):
         return {
@@ -96,11 +102,15 @@ class Agent:
 
     def think(self, time_system):
         """
-        Autonomous individual decision making v5.0.
+        Decision module. Updates intention and target_pos.
         Prioritizes: Sleep > Vital Emergency > Work > Free Time Management.
         """
         from Game.data.constants import COORDS
         tick = time_system.tick
+        phase = time_system.get_phase()
+        
+        # Telemetry v9.0: Record this tick's activity (at the start to capture all paths)
+        self.activity_log[self.current_intention] = self.activity_log.get(self.current_intention, 0) + 1
         
         # 1. COMPULSORY RESTORATIVE SLEEP (6h)
         # 138 ticks * 0.7246 regen = 100 energy recovery
@@ -129,26 +139,33 @@ class Agent:
         if self.thirst < 60.0 and self.water_stock >= 1.0:
             self.current_intention = "DRINKING"
             # No movement needed for drinking from personal tank
+            self.activity_log[self.current_intention] = self.activity_log.get(self.current_intention, 0) + 1
             return
 
         # 3.0 B2B SYNC WINDOW (La Lonja - Common Trading Time)
         # Staggered logic v5.1: Regardless of individual shifts, raw materials
         # MUST flow during this shared window to ensure meeting.
         if 250 <= tick <= 330:
-            if self.guild.startswith("CAMPESINO") and self.total_wheat > 5:
+            if not self.guild.endswith("REY") and not self.guild.endswith("NOBLE"):
+             if self.energy < 20 and phase != "ENTREGA_PAN":
+                  # Prevent collapse by sleeping early if very tired
+                  pass 
+            if self.guild.startswith("CAMPESINO") and self.total_wheat >= 25.0:
                 self.current_intention = "SELL_WHEAT"
                 self.target_pos = list(COORDS["PANADERIA"])
+                self.activity_log[self.current_intention] = self.activity_log.get(self.current_intention, 0) + 1
                 return
             if self.guild.startswith("PANADERO"):
                 # Panaderos stay home to receive wheat and bake
                 self.current_intention = "BAKE" 
                 self.target_pos = list(COORDS["PANADERIA"])
+                self.activity_log[self.current_intention] = self.activity_log.get(self.current_intention, 0) + 1
                 return
 
         # 3.0.5 DAWN DELIVERY (Emergency Supply)
         # Bakers deliver bread AS SOON AS THEY WAKE UP if they have stock
         phase = time_system.get_phase()
-        if phase == "ENTREGA_PAN" and self.guild.startswith("PANADERO") and self.total_investment_bread > 0:
+        if phase == "ENTREGA_PAN" and self.guild.startswith("PANADERO") and self.total_investment_bread >= 10:
              self.current_intention = "SELL_BREAD"
              self.target_pos = list(COORDS["ALMACEN"])
              return
@@ -167,7 +184,7 @@ class Agent:
                  self.target_pos = list(COORDS["ALMACEN"])
             elif self.guild.startswith("CAMPESINO"):
                  # Commute to bakery only if significant wheat lot is ready
-                 if self.total_wheat > 10:
+                 if self.total_wheat >= 25.0:
                       self.current_intention = "SELL_WHEAT"
                       self.target_pos = list(COORDS["PANADERIA"])
                  else:
@@ -191,7 +208,7 @@ class Agent:
         if self.guild != "REY":
              # Preventative stock replenishment
              # Buying earlier (70% satiety) to allow travel time
-             if (len(self.consumption_items) < 2 or self.hunger < 70.0) and self.wealth >= 110:
+             if (len(self.consumption_items) < 1 or self.hunger < 70.0) and self.wealth >= 110:
                   self.current_intention = "BUY_BREAD"
                   self.target_pos = list(COORDS["ALMACEN"])
                   return

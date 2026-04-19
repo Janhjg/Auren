@@ -1,3 +1,4 @@
+import random
 from Game.core.engine import Engine
 from Game.entities.agent import Agent
 from Game.systems.biology import BiologySystem
@@ -11,12 +12,12 @@ from Game.data.constants import POPULATION, COORDS
 def bootstrap_simulation():
     engine = Engine()
     
-    # Industrial/Political Liquidity (70/20/10 Split)
-    gold_rey = 15680.0
-    gold_noble = 2240.0
-    gold_almacen = 500.0
-    gold_panadero = 300.0
-    gold_campesino = 60.0
+    # Sovereign Treasury & Population Liquidity (Total: 22400.00)
+    gold_rey = 11000.0
+    gold_noble = 3000.0     # 1500 each
+    gold_almacen = 1000.0
+    gold_panadero = 2000.0  # 1000 each
+    gold_campesino = 284.0  # 284 each (x19 = 5400 approx)
     
     # 1. Instantiate Agents
     all_agents = []
@@ -29,6 +30,7 @@ def bootstrap_simulation():
         
         a = Agent(f"FARMER-{i:02d}", "CAMPESINO", home)
         a.wealth = gold_campesino 
+        a.water_stock = random.uniform(2.0, 8.0) # Logistics Staggering (v7.6)
         a.investment_wealth = 0.0 
         all_agents.append(a)
     
@@ -37,12 +39,14 @@ def bootstrap_simulation():
         home = (43 if i==1 else 56, 45)
         a = Agent(f"BAKER-{i:02d}", "PANADERO", home)
         a.wealth = 150.0
-        a.investment_wealth = gold_panadero - 150.0
+        a.water_stock = random.uniform(2.0, 8.0)
+        a.investment_wealth = (gold_panadero / 2) - 150.0
         all_agents.append(a)
         
     # Almacenero (1)
     a = Agent("STOREKEEPER-01", "ALMACENERO", (53, 47))
     a.wealth = 300.0
+    a.water_stock = random.uniform(2.0, 8.0)
     a.investment_wealth = gold_almacen - 300.0
     all_agents.append(a)
     
@@ -54,12 +58,14 @@ def bootstrap_simulation():
     
     n1 = Agent("NOBLE-01", "NOBLE", (43, 54))
     n1.wealth = 1000.0
-    n1.investment_wealth = gold_noble - 1000.0
+    n1.water_stock = random.uniform(2.0, 8.0)
+    n1.investment_wealth = (gold_noble / 2) - 1000.0
     all_agents.append(n1)
     
     n2 = Agent("NOBLE-02", "NOBLE", (57, 54))
     n2.wealth = 1000.0
-    n2.investment_wealth = gold_noble - 1000.0
+    n2.water_stock = random.uniform(2.0, 8.0)
+    n2.investment_wealth = (gold_noble / 2) - 1000.0
     all_agents.append(n2)
 
     # 2. Universal Setup: Add to engine and give starting bread

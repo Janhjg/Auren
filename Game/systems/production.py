@@ -12,7 +12,8 @@ class ProductionSystem:
         # 1. Harvest (Campesinos)
         for agent in agents:
             if agent.guild.startswith("CAMPESINO") and agent.current_intention == "HARVEST":
-                rate = 25.0 / 150.0 # Adjusted for travel time (Target: 25 wheat/day)
+                # Perpetual Rate v15.0 (15 units / 300 ticks)
+                rate = 15.0 / 300.0
                 agent.trigo_buffer += rate
                 
                 while agent.trigo_buffer >= 1.0:
@@ -23,8 +24,8 @@ class ProductionSystem:
         # 2. Baking (Panaderos)
         for agent in agents:
             if agent.guild.startswith("PANADERO") and agent.current_intention == "BAKE":
-                # Target: 20.0 loaves/day per baker over 200-tick shift
-                rate = 20.0 / 200.0 
+                # Perpetual Rate v15.0 (12.75 loaves / 300 ticks)
+                rate = 12.75 / 300.0 
                 agent.pan_buffer += rate
                 
                 while agent.pan_buffer >= 1.0:

@@ -22,13 +22,39 @@ def generate_layout(engine, economy_sys) -> Layout:
     )
 
     # REINO SNAPSHOT (Header)
+    top_grid = Table.grid(expand=True)
+    top_grid.add_column(ratio=1)
+    top_grid.add_column(ratio=2)
+
     total_gold = sum(a.wealth + a.investment_wealth for a in engine.agents)
     
     # O(1) Access via Bucketed properties
     total_wheat = sum(a.total_wheat for a in engine.agents)
     
+    # 3. Agents Detail (v7.0 robustness)
+    reyes = [a for a in engine.agents if a.guild == "REY"]
+    rei = reyes[0] if reyes else None
+    
+    if rei:
+        rei_panel = Panel(f"Oro: {rei.wealth:.1f} | Inversión: {rei.investment_wealth:.1f}", title=f"👑 {rei.id}")
+    else:
+        rei_panel = Panel("[red]EXTINTO[/red]", title="👑 REY")
+    
+    nobles = [a for a in engine.agents if a.guild == "NOBLE"]
+    n_panel_content = ""
+    for i, n in enumerate(nobles):
+        status = f"{n.wealth:.1f}/{n.investment_wealth:.1f}" if n.is_alive else "[red]MUERTO[/red]"
+        n_panel_content += f"N{i+1}: {status} | "
+    
+    noble_panel = Panel(n_panel_content.strip(" | "), title="🏰 NOBLES")
+    
+    top_grid.add_row(rei_panel, noble_panel)
+    header_grid = Table.grid(expand=True)
+    header_grid.add_column(justify="left")
+    header_grid.add_column(justify="center")
+    header_grid.add_column(justify="right")
+    
     # Calculate Total Bread O(1)
-    rei = next((a for a in engine.agents if a.guild == "REY"), None)
     reserva_real = len(rei.extra_items) if rei else 0
     
     common_bread = sum(len(a.consumption_items) for a in engine.agents)
@@ -36,10 +62,6 @@ def generate_layout(engine, economy_sys) -> Layout:
     total_bread = common_bread + industrial_bread + reserva_real
     
     phase = engine.time.get_phase()
-    header_grid = Table.grid(expand=True)
-    header_grid.add_column(justify="left")
-    header_grid.add_column(justify="center")
-    header_grid.add_column(justify="right")
     header_grid.add_row(
         f"[bold yellow]AUREN REINO Snapshot[/bold yellow]",
         f"[bold cyan]Día {engine.time.day} | Tick {engine.time.tick}[/bold cyan]",
@@ -50,7 +72,13 @@ def generate_layout(engine, economy_sys) -> Layout:
         f"Reserva Real: [bold orange1]{reserva_real} panes[/bold orange1]",
         f"Pan Total: [bold sandy_brown]{total_bread} u[/bold sandy_brown]"
     )
-    layout["header"].update(Panel(header_grid, style="white on black"))
+    
+    # Nested Grid for Crowns & Nobles (v7.7)
+    final_header = Table.grid(expand=True)
+    final_header.add_row(header_grid)
+    final_header.add_row(top_grid)
+    
+    layout["header"].update(Panel(final_header, style="white on black"))
 
     # AGENT PANEL (Main)
     agent_table = Table(box=box.MINIMAL_DOUBLE_HEAD, expand=True, style="dim")
