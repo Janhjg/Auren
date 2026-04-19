@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auren — Notebook Visual v3.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f0f0f;color:#e0ddd5;line-height:1.6}
+h1{font-size:22px;font-weight:600;color:#FAC775;margin-bottom:4px}
+h2{font-size:16px;font-weight:500;color:#9FE1CB;border-bottom:1px solid #2a2a2a;padding-bottom:8px;margin-bottom:16px}
+h3{font-size:13px;font-weight:500;color:#B4B2A9;margin-bottom:10px}
+.nb{max-width:1100px;margin:0 auto;padding:24px 20px}
+.cell{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:20px;margin-bottom:20px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;margin-right:4px}
+.b-green{background:#1a3a12;color:#97C459}
+.b-amber{background:#3a2a00;color:#FAC775}
+.b-blue{background:#0a1f3a;color:#85B7EB}
+.b-coral{background:#3a1500;color:#F0997B}
+.b-purple{background:#1e1540;color:#AFA9EC}
+.b-pink{background:#3a0a20;color:#ED93B1}
+.b-gray{background:#1e1e1e;color:#888780}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kv{background:#0f0f0f;border-radius:8px;padding:10px 12px}
+.kv .k{font-size:11px;color:#888780;margin-bottom:2px}
+.kv .v{font-size:20px;font-weight:600;color:#e0ddd5}
+.kv .s{font-size:11px;color:#5F5E5A;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:6px 10px;color:#888780;font-weight:500;border-bottom:1px solid #2a2a2a}
+td{padding:5px 10px;border-bottom:1px solid #1e1e1e;color:#c2c0b6}
+tr:hover td{background:#1e1e1e}
+canvas{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#888780}
+.leg-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="nb">
+
+<div class="cell">
+  <h1>🏰 Reino de Auren — Notebook Económico v3.0</h1>
+  <p style="font-size:13px;color:#888780;margin-top:4px">Economía circular autorregulada · 25 agentes · 550 ticks/día · Mapa 100×100 u</p>
+  <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
+    <span class="badge b-green">19 Campesinos</span>
+    <span class="badge b-coral">2 Panaderos</span>
+    <span class="badge b-amber">1 Almacenero</span>
+    <span class="badge b-pink">2 Nobles</span>
+    <span class="badge b-purple">1 Rey</span>
+    <span class="badge b-blue">550 Ticks = 1 Día</span>
+  </div>
+</div>
+
+<!-- MÉTRICAS CLAVE -->
+<div class="cell">
+  <h2>Parámetros del Equilibrio</h2>
+  <div class="grid4">
+    <div class="kv"><div class="k">Pan (retail)</div><div class="v">110 M</div><div class="s">precio equilibrio</div></div>
+    <div class="kv"><div class="k">Pan (mayorista)</div><div class="v">90 M</div><div class="s">baker → almacén</div></div>
+    <div class="kv"><div class="k">Trigo (unidad)</div><div class="v">8 M</div><div class="s">precio equilibrio</div></div>
+    <div class="kv"><div class="k">Salario Rey</div><div class="v">20 M</div><div class="s">por campesino/día</div></div>
+    <div class="kv"><div class="k">Trigo producido</div><div class="v">475 u</div><div class="s">19×25 u/día</div></div>
+    <div class="kv"><div class="k">Pan producido</div><div class="v">38 panes</div><div class="s">380÷10 · 3 buffer</div></div>
+    <div class="kv"><div class="k">Pan target</div><div class="v">35 panes</div><div class="s">25 base + 40%</div></div>
+    <div class="kv"><div class="k">Balance Rey</div><div class="v">+70 M</div><div class="s">superávit/día</div></div>
+  </div>
+</div>
+
+<!-- MAPA -->
+<div class="cell">
+  <h2>Mapa del Reino (100×100 u)</h2>
+  <canvas id="mapCanvas" width="660" height="620" style="width:100%;max-width:660px;border-radius:8px;background:#0a0f0a"></canvas>
+  <div class="legend" id="map-legend"></div>
+</div>
+
+<!-- HORARIO DIARIO -->
+<div class="cell">
+  <h2>Horario Diario — 550 Ticks (Diagrama de Gantt)</h2>
+  <canvas id="ganttCanvas" width="660" height="280" style="width:100%;max-width:660px;border-radius:8px;background:#0f0f0f"></canvas>
+  <div style="margin-top:10px;font-size:11px;color:#5F5E5A">
+    Tick 0 = 06:00 · Tick 92 = 10:00 · Tick 275 = 18:00 · Tick 413 = 23:00
+  </div>
+</div>
+
+<!-- FLUJO ECONÓMICO -->
+<div class="cell">
+  <h2>Flujo Económico Circular (Monedas/Día)</h2>
+  <canvas id="flowCanvas" width="660" height="340" style="width:100%;max-width:660px;border-radius:8px;background:#0f0f0f"></canvas>
+</div>
+
+<!-- BALANCE POR ACTOR -->
+<div class="cell">
+  <h2>Balance Diario por Actor</h2>
+  <div class="grid2">
+    <table>
+      <thead><tr><th>Actor</th><th>Ingresos</th><th>Egresos</th><th>Neto</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-green">Campesino ×19</span></td><td>180 M</td><td>110 M</td><td style="color:#5DCAA5">+70 M</td></tr>
+        <tr><td><span class="badge b-coral">Panadero ×2</span></td><td>1 575 M</td><td>1 520 M</td><td style="color:#5DCAA5">+55 M</td></tr>
+        <tr><td><span class="badge b-amber">Almacenero</span></td><td>3 850 M</td><td>3 220 M</td><td style="color:#5DCAA5">+630 M</td></tr>
+        <tr><td><span class="badge b-pink">Noble ×2</span></td><td>380 M</td><td>190 M</td><td style="color:#5DCAA5">+190 M c/u</td></tr>
+        <tr><td><span class="badge b-purple">Rey</span></td><td>450 M</td><td>380 M</td><td style="color:#5DCAA5">+70 M</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <canvas id="balanceChart" width="300" height="180" style="width:100%"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- DISTANCIAS -->
+<div class="cell">
+  <h2>Matriz de Distancias y Tiempos de Viaje (vel. 2.5 u/t)</h2>
+  <table>
+    <thead><tr><th>Ruta</th><th>Distancia (u)</th><th>Tiempo (ticks)</th><th>Tiempo (horas)</th><th>Viabilidad</th></tr></thead>
+    <tbody id="dist-tbody"></tbody>
+  </table>
+</div>
+
+<!-- CASAS -->
+<div class="cell">
+  <h2>Coordenadas de Casas</h2>
+  <div class="grid3">
+    <div>
+      <h3><span class="badge b-green">Cluster Campo A</span></h3>
+      <table><thead><tr><th>ID</th><th>Casa (x,y)</th></tr></thead>
+      <tbody>
+        <tr><td>F01</td><td>(7, 12)</td></tr><tr><td>F02</td><td>(12, 7)</td></tr>
+        <tr><td>F03</td><td>(21, 10)</td></tr><tr><td>F04</td><td>(8, 22)</td></tr>
+        <tr><td>F05</td><td>(16, 24)</td></tr><tr><td>F06</td><td>(23, 19)</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3><span class="badge b-green">Cluster Campo B</span></h3>
+      <table><thead><tr><th>ID</th><th>Casa (x,y)</th></tr></thead>
+      <tbody>
+        <tr><td>F07</td><td>(77, 10)</td></tr><tr><td>F08</td><td>(83, 7)</td></tr>
+        <tr><td>F09</td><td>(91, 10)</td></tr><tr><td>F10</td><td>(78, 21)</td></tr>
+        <tr><td>F11</td><td>(85, 24)</td></tr><tr><td>F12</td><td>(92, 19)</td></tr>
+        <tr><td>F13</td><td>(93, 10)</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3><span class="badge b-green">Cluster Campo C</span></h3>
+      <table><thead><tr><th>ID</th><th>Casa (x,y)</th></tr></thead>
+      <tbody>
+        <tr><td>F14</td><td>(41, 86)</td></tr><tr><td>F15</td><td>(46, 94)</td></tr>
+        <tr><td>F16</td><td>(52, 96)</td></tr><tr><td>F17</td><td>(58, 94)</td></tr>
+        <tr><td>F18</td><td>(62, 87)</td></tr><tr><td>F19</td><td>(50, 82)</td></tr>
+      </tbody></table>
+      <div style="margin-top:12px">
+      <h3><span class="badge b-amber">Élite (núcleo)</span></h3>
+      <table><thead><tr><th>Agente</th><th>Casa (x,y)</th></tr></thead>
+      <tbody>
+        <tr><td>Panadero 1</td><td>(43, 45)</td></tr><tr><td>Panadero 2</td><td>(56, 45)</td></tr>
+        <tr><td>Noble 1</td><td>(43, 54)</td></tr><tr><td>Noble 2</td><td>(57, 54)</td></tr>
+        <tr><td>Almacenero</td><td>(53, 47)</td></tr><tr><td>Rey</td><td>(50, 58)</td></tr>
+      </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTORREGULACIÓN -->
+<div class="cell">
+  <h2>Sensibilidad del Sistema — Muertes de Campesinos</h2>
+  <canvas id="sensitChart" width="660" height="200" style="width:100%;max-width:660px"></canvas>
+  <table style="margin-top:12px">
+    <thead><tr><th>Campesinos</th><th>Qs trigo</th><th>P_trigo (M)</th><th>P_pan (M)</th><th>Balance Rey</th><th>Estado</th></tr></thead>
+    <tbody id="sensit-tbody"></tbody>
+  </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const SC = 5.4;
+const PAD = 30;
+function gx(x){ return PAD + x * SC; }
+function gy(y){ return PAD + (100 - y) * SC; }
+
+const NODES = [
+  { name:'Almacén',  x:50, y:49, r:10, color:'#BA7517', tc:'#FAC775' },
+  { name:'Panadería',x:49, y:50, r:8,  color:'#D85A30', tc:'#F5C4B3' },
+  { name:'Taberna',  x:51, y:49, r:6,  color:'#534AB7', tc:'#CECBF6' },
+  { name:'Fuente',   x:50, y:50, r:6,  color:'#185FA5', tc:'#B5D4F4' },
+  { name:'Campo A',  x:15, y:15, r:12, color:'#3B6D11', tc:'#C0DD97' },
+  { name:'Campo B',  x:85, y:15, r:12, color:'#3B6D11', tc:'#C0DD97' },
+  { name:'Campo C',  x:50, y:90, r:12, color:'#3B6D11', tc:'#C0DD97' },
+  { name:'Palacio',  x:50, y:58, r:7,  color:'#993556', tc:'#F4C0D1' },
+];
+
+const HOUSES = [
+  [7,12],[12,7],[21,10],[8,22],[16,24],[23,19],
+  [77,10],[83,7],[91,10],[78,21],[85,24],[92,19],[93,10],
+  [41,86],[46,94],[52,96],[58,94],[62,87],[50,82],
+  [43,45],[56,45],
+  [43,54],[57,54],
+  [53,47],
+  [50,58],
+];
+const HOUSE_COLORS = [
+  ...Array(6).fill('#2d5a15'),
+  ...Array(7).fill('#2d5a15'),
+  ...Array(6).fill('#2d5a15'),
+  '#7a3820','#7a3820',
+  '#6a2a50','#6a2a50',
+  '#6a5200',
+  '#6a1030',
+];
+
+function drawMap(){
+  const canvas = document.getElementById('mapCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  ctx.fillStyle = '#0a0f0a';
+  ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle = '#1a2a1a';
+  ctx.lineWidth = 0.5;
+  for(let i=0;i<=100;i+=10){
+    ctx.beginPath(); ctx.moveTo(gx(i), PAD); ctx.lineTo(gx(i), PAD+100*SC); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PAD, gy(i)); ctx.lineTo(PAD+100*SC, gy(i)); ctx.stroke();
+  }
+
+  ctx.strokeStyle = '#1e301e';
+  ctx.lineWidth = 0.3;
+  for(let i=0;i<=100;i+=5){
+    ctx.beginPath(); ctx.moveTo(gx(i), PAD); ctx.lineTo(gx(i), PAD+100*SC); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PAD, gy(i)); ctx.lineTo(PAD+100*SC, gy(i)); ctx.stroke();
+  }
+
+  const routes = [
+    [[15,15],[49,50]], [[85,15],[49,50]], [[50,90],[49,50]],
+    [[49,50],[50,49]],
+  ];
+  routes.forEach(r => {
+    ctx.beginPath();
+    ctx.moveTo(gx(r[0][0]), gy(r[0][1]));
+    ctx.lineTo(gx(r[1][0]), gy(r[1][1]));
+    ctx.strokeStyle = 'rgba(180,160,100,0.18)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4,4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  HOUSES.forEach((h, i) => {
+    ctx.beginPath();
+    ctx.arc(gx(h[0]), gy(h[1]), 3, 0, Math.PI*2);
+    ctx.fillStyle = HOUSE_COLORS[i] || '#3a3830';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  });
+
+  NODES.forEach(n => {
+    ctx.beginPath();
+    ctx.arc(gx(n.x), gy(n.y), n.r, 0, Math.PI*2);
+    ctx.fillStyle = n.color;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = n.tc;
+    ctx.font = `bold ${Math.max(8,n.r-1)}px 'Segoe UI',sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if(n.name.length > 6) {
+      ctx.font = '7px Segoe UI';
+    }
+    ctx.fillText(n.name, gx(n.x), gy(n.y));
+  });
+
+  ctx.fillStyle = '#888780';
+  ctx.font = '10px Segoe UI';
+  ctx.textAlign = 'left';
+  for(let i=0;i<=100;i+=10){
+    ctx.fillText(i, gx(i)-4, PAD+100*SC+12);
+    if(i>0) ctx.fillText(i, 2, gy(i)+4);
+  }
+
+  const legend = document.getElementById('map-legend');
+  const items = [
+    {c:'#3B6D11',l:'Campos de trigo'},
+    {c:'#BA7517',l:'Almacén/Mercado'},
+    {c:'#D85A30',l:'Panadería'},
+    {c:'#534AB7',l:'Taberna'},
+    {c:'#185FA5',l:'Fuente de Agua'},
+    {c:'#993556',l:'Palacio Real'},
+    {c:'#2d5a15',l:'Casas campesinos'},
+    {c:'#6a2a50',l:'Casas nobles'},
+  ];
+  legend.innerHTML = items.map(i =>
+    `<div class="leg-item"><div class="leg-dot" style="background:${i.c}"></div>${i.l}</div>`
+  ).join('');
+}
+
+function drawGantt(){
+  const canvas = document.getElementById('ganttCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#0f0f0f';
+  ctx.fillRect(0,0,W,H);
+
+  const guilds = [
+    { name:'Campesino', color:'#3B6D11', blocks:[
+      {t0:0,t1:92,label:'Mañana / agua / compra pan',c:'#27500A'},
+      {t0:92,t1:250,label:'Cosecha en campo',c:'#639922'},
+      {t0:250,t1:275,label:'Vende trigo',c:'#97C459'},
+      {t0:275,t1:413,label:'Tiempo libre / Taberna',c:'#27500A'},
+      {t0:413,t1:550,label:'Sueño',c:'#1a2a12'},
+    ]},
+    { name:'Panadero', color:'#D85A30', blocks:[
+      {t0:0,t1:46,label:'Entrega pan',c:'#993C1D'},
+      {t0:46,t1:92,label:'Descanso',c:'#4A1B0C'},
+      {t0:92,t1:250,label:'Prep. panadería',c:'#712B13'},
+      {t0:250,t1:300,label:'Recibe trigo',c:'#993C1D'},
+      {t0:300,t1:413,label:'HORNEA 35 panes',c:'#D85A30'},
+      {t0:413,t1:550,label:'Sueño',c:'#2a1208'},
+    ]},
+    { name:'Almacenero', color:'#BA7517', blocks:[
+      {t0:0,t1:46,label:'Recibe pan',c:'#633806'},
+      {t0:46,t1:92,label:'VENTAS abiertas',c:'#BA7517'},
+      {t0:92,t1:413,label:'Gestión almacén',c:'#854F0B'},
+      {t0:413,t1:550,label:'Sueño',c:'#2a1c00'},
+    ]},
+    { name:'Noble', color:'#D4537E', blocks:[
+      {t0:0,t1:92,label:'Ronda matutina',c:'#72243E'},
+      {t0:92,t1:275,label:'Supervisión / cobro tributo',c:'#993556'},
+      {t0:275,t1:413,label:'Entrega tributo / Taberna',c:'#72243E'},
+      {t0:413,t1:550,label:'Sueño',c:'#2a0818'},
+    ]},
+    { name:'Rey', color:'#AFA9EC', blocks:[
+      {t0:46,t1:92,label:'Reporte AM',c:'#3C3489'},
+      {t0:92,t1:367,label:'Corte real / decisiones',c:'#534AB7'},
+      {t0:367,t1:413,label:'Recauda tributos',c:'#7F77DD'},
+      {t0:413,t1:550,label:'Sueño',c:'#1a1528'},
+    ]},
+  ];
+
+  const rowH = 44;
+  const labelW = 90;
+  const chartW = W - labelW - 10;
+  const tScale = chartW / 550;
+
+  const ticks = [0,46,92,250,275,300,367,413,550];
+  const tickLabels = ['0\n6h','46\n8h','92\n10h','250\n17h','275\n18h','300\n19h','367\n22h','413\n23h','550\n6h'];
+
+  ctx.strokeStyle = '#2a2a2a';
+  ctx.lineWidth = 0.5;
+  ticks.forEach((t,i) => {
+    const x = labelW + t * tScale;
+    ctx.beginPath(); ctx.moveTo(x, 16); ctx.lineTo(x, H-24); ctx.stroke();
+    ctx.fillStyle = '#555';
+    ctx.font = '9px Segoe UI';
+    ctx.textAlign = 'center';
+    const lines = tickLabels[i].split('\n');
+    lines.forEach((l,li) => ctx.fillText(l, x, H-14+li*10));
+  });
+
+  guilds.forEach((g, gi) => {
+    const y = 20 + gi * rowH;
+    ctx.fillStyle = '#1a1a1a';
+    ctx.fillRect(labelW, y, chartW, rowH-4);
+
+    ctx.fillStyle = g.color;
+    ctx.font = 'bold 11px Segoe UI';
+    ctx.textAlign = 'right';
+    ctx.fillText(g.name, labelW-6, y + rowH/2 - 2);
+
+    g.blocks.forEach(b => {
+      const bx = labelW + b.t0 * tScale;
+      const bw = (b.t1 - b.t0) * tScale;
+      ctx.fillStyle = b.c;
+      ctx.fillRect(bx+1, y+2, bw-2, rowH-8);
+      if(bw > 30){
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.font = '9px Segoe UI';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.label, bx + bw/2, y + rowH/2 - 2);
+      }
+    });
+  });
+}
+
+function drawFlow(){
+  const canvas = document.getElementById('flowCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#0f0f0f';
+  ctx.fillRect(0,0,W,H);
+
+  const actors = [
+    { name:'Rey',         x:330, y:40,  color:'#7F77DD' },
+    { name:'Campesinos',  x:80,  y:180, color:'#639922' },
+    { name:'Nobles',      x:580, y:180, color:'#D4537E' },
+    { name:'Panadero',    x:200, y:290, color:'#D85A30' },
+    { name:'Almacenero',  x:460, y:290, color:'#BA7517' },
+    { name:'Agentes',     x:330, y:300, color:'#888780' },
+  ];
+
+  const arrows = [
+    { from:0, to:1, label:'20M/farmer\n(salario)', color:'#7F77DD' },
+    { from:1, to:3, label:'380u trigo\n(8M/u)', color:'#97C459' },
+    { from:1, to:2, label:'95u trigo\n(tributo 20%)', color:'#ED93B1' },
+    { from:3, to:4, label:'35 panes\n(90M/pan)', color:'#F0997B' },
+    { from:4, to:5, label:'pan 110M', color:'#FAC775' },
+    { from:4, to:0, label:'tax 70M\n(10% margen)', color:'#BA7517' },
+    { from:2, to:0, label:'tribute 380M\n(50% ganancias)', color:'#D4537E' },
+  ];
+
+  const rW = 90, rH = 36, rR = 8;
+
+  function getCenter(i){ return { x: actors[i].x, y: actors[i].y }; }
+
+  arrows.forEach(a => {
+    const from = getCenter(a.from);
+    const to   = getCenter(a.to);
+    const mx = (from.x + to.x) / 2;
+    const my = (from.y + to.y) / 2;
+
+    ctx.beginPath();
+    ctx.moveTo(from.x, from.y + rH/2);
+    ctx.quadraticCurveTo(mx, my, to.x, to.y + rH/2);
+    ctx.strokeStyle = a.color + '60';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([4,3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = a.color;
+    ctx.font = '9px Segoe UI';
+    ctx.textAlign = 'center';
+    a.label.split('\n').forEach((l, li) => {
+      ctx.fillText(l, mx, my + li*11 - 5);
+    });
+  });
+
+  actors.forEach(n => {
+    const rx = n.x - rW/2, ry = n.y - rH/2;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rW, rH, rR);
+    ctx.fillStyle = n.color + '30';
+    ctx.fill();
+    ctx.strokeStyle = n.color;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = n.color;
+    ctx.font = 'bold 12px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(n.name, n.x, n.y);
+  });
+}
+
+const routes = [
+  ['Campo A','Panadería',15,15,49,50],
+  ['Campo B','Panadería',85,15,49,50],
+  ['Campo C','Panadería',50,90,49,50],
+  ['Campo A','Almacén',15,15,50,49],
+  ['Campo B','Almacén',85,15,50,49],
+  ['Campo C','Almacén',50,90,50,49],
+  ['Campo A','Fuente',15,15,50,50],
+  ['Campo B','Fuente',85,15,50,50],
+  ['Campo C','Fuente',50,90,50,50],
+  ['Almacén','Panadería',50,49,49,50],
+  ['Almacén','Taberna',50,49,51,49],
+  ['Panadería','Fuente',49,50,50,50],
+];
+
+function buildDistTable(){
+  const tbody = document.getElementById('dist-tbody');
+  tbody.innerHTML = routes.map(r => {
+    const dx = r[4]-r[2], dy = r[5]-r[3];
+    const d = Math.sqrt(dx*dx+dy*dy);
+    const t = d/2.5;
+    const h = t / (550/24);
+    const ok = t <= 25 ? '✅ Viable' : t <= 40 ? '⚠️ Ajustado' : '❌ Largo';
+    return `<tr><td>${r[0]} → ${r[1]}</td><td>${d.toFixed(2)} u</td><td>${t.toFixed(2)} t</td><td>${h.toFixed(2)} h</td><td>${ok}</td></tr>`;
+  }).join('');
+}
+
+const sensitData = [
+  [19, 380, 8,   110, 70,  'Equilibrio'],
+  [16, 320, 9.5, 128, 18,  'Tensión leve'],
+  [13, 260, 11.7,153,-47,  'Déficit rey'],
+  [10, 200, 15.2,194,-141, 'Crisis'],
+  [7,  140, 21.7,267,-262, 'Colapso'],
+];
+function buildSensitTable(){
+  const tbody = document.getElementById('sensit-tbody');
+  tbody.innerHTML = sensitData.map(r => {
+    const clr = r[4] > 0 ? '#5DCAA5' : r[4] > -100 ? '#FAC775' : '#E24B4A';
+    const emoji = r[4] > 0 ? '🟢' : r[4] > -100 ? '🟡' : '🔴';
+    return `<tr><td>${r[0]}</td><td>${r[1]} u</td><td>${r[2]} M</td><td>${r[3]} M</td><td style="color:${clr}">${r[4] > 0 ? '+' : ''}${r[4]} M</td><td>${emoji} ${r[5]}</td></tr>`;
+  }).join('');
+}
+
+function drawBalanceChart(){
+  const isDark = true;
+  new Chart(document.getElementById('balanceChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Campesino','Panadero','Almacenero','Noble','Rey'],
+      datasets: [{
+        label: 'Neto/día (M)',
+        data: [70, 55, 630, 190, 70],
+        backgroundColor: ['#3B6D11','#993C1D','#854F0B','#72243E','#534AB7'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#888780', font: { size: 10 } }, grid: { color: '#1e1e1e' } },
+        y: { ticks: { color: '#888780', font: { size: 10 } }, grid: { color: '#1e1e1e' } }
+      }
+    }
+  });
+}
+
+function drawSensitChart(){
+  new Chart(document.getElementById('sensitChart'), {
+    type: 'line',
+    data: {
+      labels: sensitData.map(r => r[0] + ' farmers'),
+      datasets: [
+        { label: 'P_pan (M)', data: sensitData.map(r => r[3]), borderColor: '#FAC775', borderWidth: 2, pointRadius: 4, tension: 0.3, borderDash: [] },
+        { label: 'Balance Rey (M)', data: sensitData.map(r => r[4]), borderColor: '#7F77DD', borderWidth: 2, pointRadius: 4, tension: 0.3, borderDash: [4,2] },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#888780', font: { size: 11 } } } },
+      scales: {
+        x: { ticks: { color: '#888780' }, grid: { color: '#1e1e1e' } },
+        y: { ticks: { color: '#888780' }, grid: { color: '#1e1e1e' } }
+      }
+    }
+  });
+}
+
+drawMap();
+drawGantt();
+drawFlow();
+buildDistTable();
+buildSensitTable();
+drawBalanceChart();
+drawSensitChart();
+</script>
+</body>
+</html>

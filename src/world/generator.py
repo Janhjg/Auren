@@ -8,63 +8,66 @@ class WorldGenerator:
         self.nodes = {}
         self.capital_id = 0
 
-    def generate_realm(self, num_nodes=10):
-        """Genera un grafo de nodos interconectados procedimentalmente."""
+    def generate_realm(self, num_nodes=37):
+        """Genera el escenario formal de Auren (v7.0 Maestro)."""
         random.seed(self.seed)
         
-        # 1. Crear nodos
+        # 1. NODOS ESTRATÉGICOS (Urbanismo Centralizado v14.0: La Plaza de la Fuente)
+        strategic_nodes = {
+            0:  {"name": "Almacén Real", "pos": (50, 49), "type": "Capital", "res": {"gold": 0, "bread": 100, "wheat": 0}},
+            4:  {"name": "Molino", "pos": (49, 50), "type": "Industrial", "res": {"wheat": 0, "bread": 0}},
+
+            
+            1: {"name": "Campo A", "pos": (15, 15), "type": "Rural", "res": {"wheat": 100, "gold": 0}},
+            2: {"name": "Campo B", "pos": (85, 15), "type": "Rural", "res": {"wheat": 100, "gold": 0}},
+            3: {"name": "Campo C", "pos": (50, 90), "type": "Rural", "res": {"wheat": 100, "gold": 0}},
+        }
+
+        # 2. Generar Nodos de Residencia (Anillo Urbano)
+        import math
         for i in range(num_nodes):
-            self.nodes[i] = {
-                "id": i,
-                "name": f"Zona {i}" if i != 0 else "Nodo Capital",
-                "type": "Capital" if i == 0 else "Rural",
-                "resources": {"bread": 100 if i == 0 else 10},
-                "capacity": 300 if i == 0 else 50,
-                "growth_rate": 0.005,
-                "connections": []
-            }
-        
-        # 2. Crear conexiones (Grafo conectado)
-        for i in range(num_nodes):
-            # Conectar con el siguiente para asegurar que esté todo unido
-            next_node = (i + 1) % num_nodes
-            if next_node not in self.nodes[i]["connections"]:
-                self.nodes[i]["connections"].append(next_node)
-                self.nodes[next_node]["connections"].append(i)
+            if i in strategic_nodes:
+                data = strategic_nodes[i]
+                self.nodes[i] = {
+                    "id": i,
+                    "name": data["name"],
+                    "type": data["type"],
+                    "pos": data["pos"],
+                    "resources": data["res"],
+                    "connections": []
+                }
+            else:
+                # Residencias en anillo concéntrico radio 5-12
+                angle = random.uniform(0, 2 * math.pi)
+                radius = random.uniform(5, 12)
+                px = 50 + radius * math.cos(angle)
+                py = 50 + radius * math.sin(angle)
                 
-            # Añadir 1-2 conexiones aleatorias extras
-            extra_conns = random.randint(1, 2)
-            for _ in range(extra_conns):
-                target = random.randint(0, num_nodes - 1)
-                if target != i and target not in self.nodes[i]["connections"]:
-                    self.nodes[i]["connections"].append(target)
-                    self.nodes[target]["connections"].append(i)
+                self.nodes[i] = {
+                    "id": i,
+                    "name": f"Residencia {i}",
+                    "type": "Residencial",
+                    "pos": (round(px, 2), round(py, 2)),
+                    "resources": {"bread": 0},
+                    "connections": []
+                }
+
         
-        self.calculate_distances()
         return self.nodes
 
     def calculate_distances(self):
         """
-        Tier 1A: Métrica de Navegación Global.
-        Calcula la distancia mínima de cada nodo al Nodo Capital (ID 0) usando BFS.
+        Tier 1A: Métrica de Navegación Euclidiana.
+        Calcula distancias reales entre nodos conectados.
         """
-        capital_id = self.capital_id
-        # Reset distances
+        import math
         for node in self.nodes.values():
-            node["dist_to_capital"] = 999
-            
-        queue = [(capital_id, 0)]
-        visited = {capital_id}
-        self.nodes[capital_id]["dist_to_capital"] = 0
-        
-        while queue:
-            current_id, dist = queue.pop(0)
-            
-            for neighbor_id in self.nodes[current_id]["connections"]:
-                if neighbor_id not in visited:
-                    visited.add(neighbor_id)
-                    self.nodes[neighbor_id]["dist_to_capital"] = dist + 1
-                    queue.append((neighbor_id, dist + 1))
+            node["distances"] = {}
+            for target_id, target in self.nodes.items():
+                if target_id != node["id"]:
+                    d = math.sqrt((node["pos"][0] - target["pos"][0])**2 + 
+                                  (node["pos"][1] - target["pos"][1])**2)
+                    node["distances"][target_id] = round(d, 2)
 
     def save_to_file(self, path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
