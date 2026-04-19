@@ -1,0 +1,122 @@
+[
+    {
+        "day": 1,
+        "population_alive": 25,
+        "avg_hunger": 7.199999999999977,
+        "avg_thirst": 5.999999999999865,
+        "avg_energy": 99.03510000000013,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 8,
+        "total_wheat_inventory": 354.99999999999994
+    },
+    {
+        "day": 2,
+        "population_alive": 2,
+        "avg_hunger": 89.99999999999972,
+        "avg_thirst": 3.9999999999997304,
+        "avg_energy": 99.02749999999985,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 4,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 3,
+        "population_alive": 2,
+        "avg_hunger": 89.99999999999972,
+        "avg_thirst": 1.9999999999998395,
+        "avg_energy": 99.02749999999985,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 4,
+        "population_alive": 2,
+        "avg_hunger": 0.0,
+        "avg_thirst": 0.0,
+        "avg_energy": 99.02749999999985,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 5,
+        "population_alive": 0,
+        "avg_hunger": 0,
+        "avg_thirst": 0,
+        "avg_energy": 0,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 6,
+        "population_alive": 0,
+        "avg_hunger": 0,
+        "avg_thirst": 0,
+        "avg_energy": 0,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 7,
+        "population_alive": 0,
+        "avg_hunger": 0,
+        "avg_thirst": 0,
+        "avg_energy": 0,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 8,
+        "population_alive": 0,
+        "avg_hunger": 0,
+        "avg_thirst": 0,
+        "avg_energy": 0,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 9,
+        "population_alive": 0,
+        "avg_hunger": 0,
+        "avg_thirst": 0,
+        "avg_energy": 0,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    },
+    {
+        "day": 10,
+        "population_alive": 0,
+        "avg_hunger": 0,
+        "avg_thirst": 0,
+        "avg_energy": 0,
+        "total_gold_circulation": 12500.0,
+        "price_trigo": 8.0,
+        "price_pan": 110.0,
+        "total_bread_inventory": 0,
+        "total_wheat_inventory": 830.0000000000055
+    }
+]

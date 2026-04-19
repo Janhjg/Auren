@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auren — Metodología de Precios</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f0f0f;color:#e0ddd5;line-height:1.6}
+.nb{max-width:1060px;margin:0 auto;padding:24px 18px}
+h1{font-size:22px;font-weight:600;color:#FAC775}
+h2{font-size:15px;font-weight:500;color:#9FE1CB;border-bottom:1px solid #252525;padding-bottom:7px;margin-bottom:14px}
+h3{font-size:13px;font-weight:500;color:#AFA9EC;margin-bottom:8px}
+.cell{background:#181818;border:1px solid #252525;border-radius:10px;padding:18px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.kv{background:#0f0f0f;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.kv .k{font-size:11px;color:#5F5E5A;margin-bottom:2px}
+.kv .v{font-size:19px;font-weight:600}
+.kv .s{font-size:11px;color:#444441;margin-top:2px}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;font-weight:500;margin:2px}
+.b-green{background:#1a3010;color:#97C459}.b-amber{background:#2f1e00;color:#FAC775}
+.b-coral{background:#2e1008;color:#F0997B}.b-blue{background:#081428;color:#85B7EB}
+.b-purple{background:#14103a;color:#AFA9EC}.b-pink{background:#2e0815;color:#ED93B1}
+.b-gray{background:#181818;color:#888780}.b-teal{background:#042015;color:#5DCAA5}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:6px 10px;color:#5F5E5A;font-weight:500;border-bottom:1px solid #252525}
+td{padding:5px 10px;border-bottom:1px solid #1a1a1a;color:#c2c0b6}
+tr:hover td{background:#1e1e1e}
+input[type=range]{width:100%;accent-color:#9FE1CB}
+input[type=number]{background:#0f0f0f;border:1px solid #333;border-radius:6px;color:#e0ddd5;padding:4px 8px;font-size:13px;width:80px}
+button{background:#1e1e1e;border:1px solid #333;border-radius:6px;color:#9FE1CB;padding:6px 14px;font-size:12px;cursor:pointer;transition:background .12s}
+button:hover{background:#252525}
+.alert{padding:8px 12px;border-radius:7px;font-size:12px;margin-top:8px}
+.al-ok{background:#0d2010;color:#97C459;border:1px solid #1a3a18}
+.al-warn{background:#2a1e00;color:#FAC775;border:1px solid #3a2a00}
+.al-bad{background:#2a0808;color:#F0997B;border:1px solid #3a1010}
+.row-ctrl{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.row-ctrl label{font-size:12px;color:#888780;width:160px;flex-shrink:0}
+.row-ctrl span{font-size:12px;font-weight:500;color:#e0ddd5;width:50px;text-align:right;flex-shrink:0}
+.band-vis{height:28px;border-radius:6px;background:#111;position:relative;margin:12px 0 4px;overflow:hidden}
+.band-zone{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500}
+.step{background:#0f0f0f;border-radius:8px;padding:12px 14px;border-left:3px solid #333;margin-bottom:8px}
+.step-num{font-size:11px;color:#5F5E5A;margin-bottom:4px}
+.step-val{font-size:14px;font-weight:600;color:#e0ddd5}
+.pill{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="nb">
+
+<div class="cell">
+  <h1>💰 Metodología de Precios — Auren</h1>
+  <p style="font-size:13px;color:#888780;margin-top:4px">Calculadora interactiva · 3 métodos en cascada · Añade cualquier producto</p>
+  <div style="margin-top:10px">
+    <span class="badge b-amber">Método 1: Coste + Margen</span>
+    <span class="badge b-teal">Método 2: Poder Adquisitivo</span>
+    <span class="badge b-purple">Método 3: Equilibrio O&D</span>
+  </div>
+</div>
+
+<!-- CALCULADORA INTERACTIVA -->
+<div class="cell">
+  <h2>Calculadora Universal de Precio Inicial</h2>
+  <div class="grid2">
+    <div>
+      <h3>Inputs del producto</h3>
+      <div class="row-ctrl"><label>Coste materia prima (M)</label><input type="range" id="c-raw" min="0" max="200" value="16" step="1" oninput="calc()"><span id="lv-raw">16</span></div>
+      <div class="row-ctrl"><label>Salario productor/día (M)</label><input type="range" id="c-sal" min="10" max="300" value="55" step="5" oninput="calc()"><span id="lv-sal">55</span></div>
+      <div class="row-ctrl"><label>Unidades producidas/día</label><input type="range" id="c-qty" min="1" max="100" value="17" step="1" oninput="calc()"><span id="lv-qty">17</span></div>
+      <div class="row-ctrl"><label>Margen productor (%)</label><input type="range" id="c-mp" min="5" max="60" value="20" step="5" oninput="calc()"><span id="lv-mp">20</span></div>
+      <div class="row-ctrl"><label>Margen distribuidor (%)</label><input type="range" id="c-md" min="0" max="50" value="22" step="2" oninput="calc()"><span id="lv-md">22</span></div>
+      <div class="row-ctrl"><label>Ingreso comprador pobre/día (M)</label><input type="range" id="c-inc" min="50" max="1000" value="180" step="10" oninput="calc()"><span id="lv-inc">180</span></div>
+      <div class="row-ctrl"><label>% presupuesto categoría</label><input type="range" id="c-frac" min="5" max="60" value="55" step="5" oninput="calc()"><span id="lv-frac">55</span></div>
+      <div class="row-ctrl"><label>Consumo diario (unidades)</label><input type="range" id="c-cons" min="1" max="10" value="1" step="1" oninput="calc()"><span id="lv-cons">1</span></div>
+    </div>
+    <div>
+      <h3>O&D</h3>
+      <div class="row-ctrl"><label>Cantidad demandada Qd</label><input type="range" id="c-qd" min="1" max="100" value="35" step="1" oninput="calc()"><span id="lv-qd">35</span></div>
+      <div class="row-ctrl"><label>Cantidad ofertada Qs</label><input type="range" id="c-qs" min="1" max="100" value="38" step="1" oninput="calc()"><span id="lv-qs">38</span></div>
+      <div class="row-ctrl"><label>Elasticidad demanda ε_d</label><input type="range" id="c-ed" min="10" max="100" value="55" step="5" oninput="calc()"><span id="lv-ed">0.55</span></div>
+      <div class="row-ctrl"><label>Elasticidad oferta ε_s</label><input type="range" id="c-es" min="10" max="100" value="40" step="5" oninput="calc()"><span id="lv-es">0.40</span></div>
+
+      <div style="margin-top:16px">
+        <h3>Resultado</h3>
+        <div class="grid2" style="gap:8px">
+          <div class="kv"><div class="k">SUELO</div><div class="v" id="r-suelo" style="color:#F0997B">—</div></div>
+          <div class="kv"><div class="k">TECHO</div><div class="v" id="r-techo" style="color:#FAC775">—</div></div>
+          <div class="kv"><div class="k">P* equilibrio</div><div class="v" id="r-peq" style="color:#AFA9EC">—</div></div>
+          <div class="kv"><div class="k">P inicial recomendado</div><div class="v" id="r-pini" style="color:#97C459">—</div></div>
+        </div>
+        <div class="band-vis" id="band-vis"></div>
+        <div id="calc-alert"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRESETS DE PRODUCTOS -->
+<div class="cell">
+  <h2>Presets — Productos del Reino</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px" id="preset-btns"></div>
+  <div class="grid3" id="preset-cards"></div>
+</div>
+
+<!-- CURVAS O&D INTERACTIVAS -->
+<div class="cell">
+  <h2>Curvas de Oferta y Demanda</h2>
+  <div class="grid2">
+    <canvas id="odChart" width="300" height="220" style="width:100%;border-radius:8px;background:#0f0f0f"></canvas>
+    <div>
+      <h3>Cómo leer las curvas</h3>
+      <div class="step"><div class="step-num">Curva verde (Oferta)</div><div class="step-val">Sube cuando sube el precio — el productor gana más y produce más</div></div>
+      <div class="step"><div class="step-num">Curva naranja (Demanda)</div><div class="step-val">Baja cuando sube el precio — el comprador compra menos</div></div>
+      <div class="step"><div class="step-num">Punto amarillo (P*)</div><div class="step-val">Intersección — precio donde Qd = Qs. Aquí el mercado se estabiliza</div></div>
+      <div class="step"><div class="step-num">Línea roja punteada (suelo)</div><div class="step-val">Precio mínimo para no quebrar. El precio nunca puede bajar de aquí</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONVERGENCIA WALRAS -->
+<div class="cell">
+  <h2>Convergencia Walras — Cómo el precio encuentra P* solo</h2>
+  <div class="row-ctrl" style="margin-bottom:14px">
+    <label>Precio inicial (M)</label>
+    <input type="range" id="w-p0" min="10" max="200" value="60" step="5" oninput="drawWalras()">
+    <span id="lv-wp0">60</span>
+    <label style="margin-left:20px">Alpha α</label>
+    <input type="range" id="w-alpha" min="1" max="40" value="8" step="1" oninput="drawWalras()">
+    <span id="lv-walpha">0.08</span>
+  </div>
+  <canvas id="walrasChart" width="660" height="200" style="width:100%;max-width:660px;border-radius:8px;background:#0f0f0f"></canvas>
+  <div id="walras-info" style="font-size:12px;color:#888780;margin-top:8px"></div>
+</div>
+
+<!-- PROTOCOLO PASO A PASO -->
+<div class="cell">
+  <h2>Protocolo — Añadir un Nuevo Producto</h2>
+  <div id="protocol-steps"></div>
+</div>
+
+<!-- TABLA DE PRECIOS DEL REINO -->
+<div class="cell">
+  <h2>Tabla de Precios del Reino</h2>
+  <table>
+    <thead><tr><th>Bien</th><th>SUELO</th><th>P inicial</th><th>TECHO</th><th>Margen</th><th>ε_d</th><th>ε_s</th><th>Estado</th></tr></thead>
+    <tbody id="price-table"></tbody>
+  </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const PRESETS = [
+  { name:'Pan',         raw:16,  sal:55,  qty:17, mp:20, md:22, inc:180, frac:55, cons:1, qd:35, qs:38, ed:55, es:40, color:'#FAC775' },
+  { name:'Trigo',       raw:0,   sal:20,  qty:25, mp:10, md:0,  inc:180, frac:55, cons:3, qd:380,qs:475,ed:70, es:50, color:'#97C459' },
+  { name:'Cerveza',     raw:8,   sal:40,  qty:10, mp:40, md:0,  inc:180, frac:15, cons:1, qd:8,  qs:10, ed:70, es:60, color:'#F0997B' },
+  { name:'Harina',      raw:24,  sal:40,  qty:15, mp:15, md:20, inc:180, frac:10, cons:1, qd:40, qs:50, ed:60, es:45, color:'#AFA9EC' },
+  { name:'Herramienta', raw:24,  sal:60,  qty:2,  mp:30, md:0,  inc:180, frac:10, cons:0.1,qd:2, qs:2,  ed:40, es:70, color:'#85B7EB' },
+  { name:'Madera',      raw:5,   sal:30,  qty:20, mp:15, md:10, inc:180, frac:5,  cons:0.2,qd:15,qs:20, ed:50, es:80, color:'#9FE1CB' },
+];
+
+const PRICE_TABLE = [
+  ['Pan',         32, 110, 99,  '244%', '0.55','0.40','⚠️ revisar'],
+  ['Trigo',        5,   8, 40,  '60%',  '0.70','0.50','✅ OK'],
+  ['Cerveza',     16,  23, 27,  '44%',  '0.70','0.60','✅ OK'],
+  ['Harina',      25,  32, 40,  '28%',  '0.60','0.45','✅ OK'],
+  ['Herramienta', 75, 148,180,  '97%',  '0.40','0.70','✅ OK'],
+  ['Madera',      15,  22, 36,  '47%',  '0.50','0.80','✅ OK'],
+];
+
+const PROTOCOL = [
+  { n:'1', t:'Definir el bien', d:'Nombre, categoría (comida/herramienta/ocio/materia prima). ¿Es bien final o input de otro bien? ¿Qué gremio lo produce?' },
+  { n:'2', t:'Calcular el SUELO (Método 1)', d:'C_raw = Σ(qty × precio). C_labor = salario/unidades_dia. C_over = C_raw × 0.15. P_suelo = (C_raw + C_labor + C_over) × (1 + margen_min_productor) × (1 + margen_min_distribuidor)' },
+  { n:'3', t:'Calcular el TECHO (Método 2)', d:'Identificar el comprador más pobre. P_techo = ingreso_dia × fraccion_categoria / consumo_diario_previsto' },
+  { n:'4', t:'Verificar viabilidad', d:'Si P_suelo < P_techo → viable. Si P_suelo ≥ P_techo → revisar costes o descartarlo. No lanzar un producto inviable — el sistema colapsará.' },
+  { n:'5', t:'Calcular P* (Método 3)', d:'Estimar Qd y Qs. Elegir ε_d y ε_s de la tabla. P* = P_ref × (Qd/Qs)^(1/(ε_d+ε_s)). P_inicial = clamp(P*, P_suelo, P_techo)' },
+  { n:'6', t:'Definir flujos económicos', d:'¿Quién paga a quién? ¿Hay diezmo del Rey? ¿Cambia el balance de algún actor existente? Actualizar el balance diario de todos los afectados.' },
+  { n:'7', t:'Definir horario de producción y venta', d:'¿Cuándo se produce? (ticks). ¿Cuándo se vende? (bloque mañana T=46-92 o tarde T=250-275). ¿Cuánto tiempo dura la transacción?' },
+  { n:'8', t:'Activar Walras y monitorear 30 días', d:'α = 0.08. P_min_hard = P_suelo. Monitorear: ¿converge sin oscilar? ¿productor balance positivo? ¿comprador puede seguir comprando?' },
+];
+
+function getVals() {
+  return {
+    raw: +document.getElementById('c-raw').value,
+    sal: +document.getElementById('c-sal').value,
+    qty: +document.getElementById('c-qty').value,
+    mp:  +document.getElementById('c-mp').value / 100,
+    md:  +document.getElementById('c-md').value / 100,
+    inc: +document.getElementById('c-inc').value,
+    frac:+document.getElementById('c-frac').value / 100,
+    cons:+document.getElementById('c-cons').value,
+    qd:  +document.getElementById('c-qd').value,
+    qs:  +document.getElementById('c-qs').value,
+    ed:  +document.getElementById('c-ed').value / 100,
+    es:  +document.getElementById('c-es').value / 100,
+  };
+}
+
+function setVals(p) {
+  const ids = ['raw','sal','qty'];
+  document.getElementById('c-raw').value = p.raw;
+  document.getElementById('c-sal').value = p.sal;
+  document.getElementById('c-qty').value = p.qty;
+  document.getElementById('c-mp').value  = p.mp;
+  document.getElementById('c-md').value  = p.md;
+  document.getElementById('c-inc').value = p.inc;
+  document.getElementById('c-frac').value= p.frac;
+  document.getElementById('c-cons').value= p.cons;
+  document.getElementById('c-qd').value  = p.qd;
+  document.getElementById('c-qs').value  = p.qs;
+  document.getElementById('c-ed').value  = p.ed;
+  document.getElementById('c-es').value  = p.es;
+  calc();
+}
+
+function computePrice(v) {
+  const labor = v.sal / Math.max(v.qty, 1);
+  const over  = v.raw * 0.15;
+  const ctotal= v.raw + labor + over;
+  const suelo = ctotal * (1 + v.mp) * (1 + v.md);
+  const techo = v.inc * v.frac / Math.max(v.cons, 0.1);
+  const pref  = Math.max(suelo, 50);
+  const ratio = v.qd / Math.max(v.qs, 0.01);
+  const exp   = 1 / (v.ed + v.es);
+  const peq   = pref * Math.pow(ratio, exp);
+  const pini  = Math.min(Math.max(peq, suelo), techo);
+  return { suelo, techo, peq, pini, ctotal, labor, over, viable: suelo < techo };
+}
+
+function calc() {
+  const v = getVals();
+  document.getElementById('lv-raw').textContent  = v.raw;
+  document.getElementById('lv-sal').textContent  = v.sal;
+  document.getElementById('lv-qty').textContent  = v.qty;
+  document.getElementById('lv-mp').textContent   = Math.round(v.mp*100)+'%';
+  document.getElementById('lv-md').textContent   = Math.round(v.md*100)+'%';
+  document.getElementById('lv-inc').textContent  = v.inc;
+  document.getElementById('lv-frac').textContent = Math.round(v.frac*100)+'%';
+  document.getElementById('lv-cons').textContent = v.cons;
+  document.getElementById('lv-qd').textContent   = v.qd;
+  document.getElementById('lv-qs').textContent   = v.qs;
+  document.getElementById('lv-ed').textContent   = v.ed.toFixed(2);
+  document.getElementById('lv-es').textContent   = v.es.toFixed(2);
+
+  const r = computePrice(v);
+  document.getElementById('r-suelo').textContent = Math.round(r.suelo) + ' M';
+  document.getElementById('r-techo').textContent = Math.round(r.techo) + ' M';
+  document.getElementById('r-peq').textContent   = Math.round(r.peq)   + ' M';
+  document.getElementById('r-pini').textContent  = Math.round(r.pini)  + ' M';
+
+  const band = document.getElementById('band-vis');
+  const max  = Math.max(r.techo, r.peq) * 1.1;
+  const s_pct = Math.min(r.suelo / max * 100, 100);
+  const t_pct = Math.min(r.techo / max * 100, 100);
+  const p_pct = Math.min(r.pini  / max * 100, 100);
+  band.innerHTML = `
+    <div class="band-zone" style="left:0;width:${s_pct}%;background:#2a0808;color:#F0997B">Suelo</div>
+    <div class="band-zone" style="left:${s_pct}%;width:${t_pct - s_pct}%;background:#0d2010;color:#97C459">Zona válida</div>
+    <div style="position:absolute;top:0;left:${t_pct}%;width:${100-t_pct}%;height:100%;background:#2a1e00;display:flex;align-items:center;justify-content:center;font-size:10px;color:#FAC775">Techo</div>
+    <div style="position:absolute;top:0;left:calc(${p_pct}% - 1px);width:2px;height:100%;background:#9FE1CB"></div>
+  `;
+
+  const al = document.getElementById('calc-alert');
+  if (!r.viable) {
+    al.innerHTML = '<div class="alert al-bad">INVIABLE — El suelo supera el techo. El comprador más pobre no puede pagar lo que cuesta producirlo.</div>';
+  } else if (r.peq < r.suelo) {
+    al.innerHTML = '<div class="alert al-warn">Equilibrio O&D bajo el suelo — reducir producción (Qs) o aumentar demanda (Qd) hasta que P* ≥ Suelo.</div>';
+  } else if (r.pini >= r.techo * 0.95) {
+    al.innerHTML = '<div class="alert al-warn">Precio inicial cerca del techo — el comprador más pobre tendrá poco margen. Vigilar.</div>';
+  } else {
+    al.innerHTML = '<div class="alert al-ok">Precio inicial viable · Sistema activará Walras para afinar hacia P*</div>';
+  }
+
+  drawOD(v, r);
+}
+
+let odChartInst = null;
+function drawOD(v, r) {
+  const steps = 30;
+  const maxP  = Math.max(r.techo, r.peq) * 1.4;
+  const labels = [], qs = [], qd = [];
+  for(let i=0; i<=steps; i++) {
+    const P = maxP * i / steps;
+    labels.push(Math.round(P) + 'M');
+    qd.push(v.qd * Math.pow(Math.max(r.peq,1) / Math.max(P,1), v.ed));
+    qs.push(P <= r.suelo ? 0 : v.qs * Math.pow(P / Math.max(r.peq,1), v.es));
+  }
+  const eqIdx = Math.round(r.peq / maxP * steps);
+
+  if(odChartInst) odChartInst.destroy();
+  odChartInst = new Chart(document.getElementById('odChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label:'Oferta', data:qs, borderColor:'#3B6D11', borderWidth:2, pointRadius:0, tension:0.3 },
+        { label:'Demanda', data:qd, borderColor:'#D85A30', borderWidth:2, borderDash:[4,2], pointRadius:0, tension:0.3 },
+        { label:'P*', data:labels.map((l,i) => i===eqIdx ? (qs[i]+qd[i])/2 : null), borderColor:'#FAC775', borderWidth:0, pointRadius:7, pointBackgroundColor:'#FAC775', showLine:false },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false, animation:{ duration:200 },
+      plugins:{ legend:{ labels:{ color:'#888780', font:{size:10} } } },
+      scales:{
+        x:{ ticks:{ color:'#444', maxTicksLimit:6, font:{size:9} }, grid:{ color:'#1a1a1a' }, title:{ display:true, text:'Precio (M)', color:'#555', font:{size:10} } },
+        y:{ ticks:{ color:'#444', maxTicksLimit:5, font:{size:9} }, grid:{ color:'#1a1a1a' }, title:{ display:true, text:'Cantidad/día', color:'#555', font:{size:10} }, min:0 }
+      }
+    }
+  });
+}
+
+let walrasChartInst = null;
+function drawWalras() {
+  const P0    = +document.getElementById('w-p0').value;
+  const alpha = +document.getElementById('w-alpha').value / 100;
+  document.getElementById('lv-wp0').textContent   = P0;
+  document.getElementById('lv-walpha').textContent = alpha.toFixed(2);
+
+  const PSTAR = 91.7, QD_REF = 35, QS_REF = 38;
+  const eps_d = 0.55, eps_s = 0.40;
+  const prices = [P0], days = ['D0'];
+  let P = P0, converged = -1;
+  for(let d=1; d<=50; d++) {
+    const Qd = QD_REF * Math.pow(PSTAR / Math.max(P,1), eps_d);
+    const Qs = QS_REF * Math.pow(P / PSTAR, eps_s);
+    const gap = (Qd - Qs) / Math.max(Qs, 0.001);
+    P = Math.max(P * (1 + alpha * gap), 5);
+    prices.push(Math.round(P * 10)/10);
+    days.push('D'+d);
+    if(Math.abs(P - PSTAR) < 2 && converged < 0) converged = d;
+  }
+
+  document.getElementById('walras-info').textContent =
+    converged > 0
+      ? `P_inicial = ${P0}M → converge a P* ≈ ${Math.round(PSTAR)}M en ~${converged} días con α=${alpha.toFixed(2)}`
+      : `P_inicial = ${P0}M → no converge en 50 días con α=${alpha.toFixed(2)} — reducir alpha`;
+
+  if(walrasChartInst) walrasChartInst.destroy();
+  walrasChartInst = new Chart(document.getElementById('walrasChart'), {
+    type:'line',
+    data:{
+      labels: days,
+      datasets:[
+        { label:'Precio P(t)', data:prices, borderColor:'#9FE1CB', borderWidth:2, pointRadius:0, tension:0.4 },
+        { label:'P* = 91.7M', data:days.map(()=>91.7), borderColor:'#FAC775', borderWidth:1, borderDash:[4,3], pointRadius:0 },
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, animation:{duration:200},
+      plugins:{ legend:{ labels:{ color:'#888780', font:{size:10} } } },
+      scales:{
+        x:{ ticks:{ color:'#444', maxTicksLimit:10, font:{size:9} }, grid:{ color:'#1a1a1a' } },
+        y:{ ticks:{ color:'#444', font:{size:9} }, grid:{ color:'#1a1a1a' }, min:0 }
+      }
+    }
+  });
+}
+
+function buildPresets() {
+  const btns = document.getElementById('preset-btns');
+  const cards = document.getElementById('preset-cards');
+  PRESETS.forEach(p => {
+    const btn = document.createElement('button');
+    btn.textContent = p.name;
+    btn.style.borderColor = p.color;
+    btn.style.color = p.color;
+    btn.onclick = () => setVals(p);
+    btns.appendChild(btn);
+
+    const v2 = computePrice({
+      raw:p.raw, sal:p.sal, qty:p.qty, mp:p.mp/100, md:p.md/100,
+      inc:p.inc, frac:p.frac/100, cons:p.cons, qd:p.qd, qs:p.qs, ed:p.ed/100, es:p.es/100
+    });
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#0f0f0f;border-radius:8px;padding:12px;border:1px solid #252525;margin-bottom:8px';
+    card.innerHTML = `
+      <div style="font-size:13px;font-weight:600;color:${p.color};margin-bottom:8px">${p.name}</div>
+      <div style="font-size:11px;color:#5F5E5A;margin-bottom:2px">SUELO</div><div style="font-size:15px;font-weight:600;color:#F0997B">${Math.round(v2.suelo)} M</div>
+      <div style="font-size:11px;color:#5F5E5A;margin-top:6px;margin-bottom:2px">P inicial</div><div style="font-size:15px;font-weight:600;color:#97C459">${Math.round(v2.pini)} M</div>
+      <div style="font-size:11px;color:#5F5E5A;margin-top:6px;margin-bottom:2px">TECHO</div><div style="font-size:15px;font-weight:600;color:#FAC775">${Math.round(v2.techo)} M</div>
+      <div style="margin-top:8px;font-size:11px;padding:4px 8px;border-radius:5px;${v2.viable ? 'background:#0d2010;color:#97C459' : 'background:#2a0808;color:#F0997B'}">${v2.viable ? '✅ Viable' : '❌ Revisar'}</div>
+    `;
+    cards.appendChild(card);
+  });
+}
+
+function buildProtocol() {
+  const el = document.getElementById('protocol-steps');
+  el.innerHTML = PROTOCOL.map(s => `
+    <div class="step" style="border-left-color:#534AB7;margin-bottom:10px">
+      <div class="step-num">Paso ${s.n} — ${s.t}</div>
+      <div style="font-size:12px;color:#9FE1CB;margin-top:4px;font-family:monospace;background:#0f0f0f;padding:8px;border-radius:5px;white-space:pre-wrap">${s.d}</div>
+    </div>
+  `).join('');
+}
+
+function buildPriceTable() {
+  const tb = document.getElementById('price-table');
+  tb.innerHTML = PRICE_TABLE.map(r => {
+    const ok = r[7].startsWith('✅');
+    const clr = ok ? '#5DCAA5' : '#FAC775';
+    return `<tr>
+      <td style="font-weight:500;color:#e0ddd5">${r[0]}</td>
+      <td style="color:#F0997B">${r[1]} M</td>
+      <td style="color:#97C459;font-weight:600">${r[2]} M</td>
+      <td style="color:#FAC775">${r[3]} M</td>
+      <td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td>
+      <td style="color:${clr}">${r[7]}</td>
+    </tr>`;
+  }).join('');
+}
+
+buildPresets();
+buildProtocol();
+buildPriceTable();
+calc();
+drawWalras();
+</script>
+</body>
+</html>

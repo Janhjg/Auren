@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auren Real-Time Monitor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --surface: #151518;
+            --primary: #f59e0b;
+            --accent: #3b82f6;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --border: rgba(255,255,255,0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Glassmorphism */
+        #sidebar {
+            width: 350px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        h1 { font-size: 24px; color: var(--primary); margin: 0; }
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            backdrop-filter: blur(10px);
+        }
+        .stat-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; }
+        .stat-value { font-size: 24px; font-weight: bold; margin-top: 4px; }
+
+        /* Main Workspace */
+        #main {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #map-container {
+            flex: 1;
+            background: #000;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+
+        .charts-row {
+            height: 250px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        button {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .b-phase { background: var(--accent); color: white; }
+
+        /* Tooltip */
+        #tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.8);
+            border: 1px solid var(--primary);
+            padding: 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            display: none;
+            z-index: 100;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div id="tooltip"></div>
+    <div id="sidebar">
+        <h1>AUREN v3.0</h1>
+        <div class="stat-card">
+            <div class="stat-label">Time & Phase</div>
+            <div id="time-val" class="stat-value">D1 | T0</div>
+            <div id="phase-badge" class="badge b-phase" style="margin-top:8px; display:inline-block">WAITING</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Market Prices</div>
+            <div style="display:flex; justify-content: space-between; margin-top:8px;">
+                <div>Trigo: <span id="price-trigo" style="color:var(--primary)">-</span></div>
+                <div>Pan: <span id="price-pan" style="color:var(--accent)">-</span></div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="flex:1; overflow:hidden;">
+            <div class="stat-label">Active Agents</div>
+            <div id="agent-list" style="font-size: 12px; margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                <!-- Agents will appear here -->
+            </div>
+        </div>
+
+        <button onclick="startSimulation()">START SIMULATION</button>
+    </div>
+
+    <div id="main">
+        <div class="header">
+            <h2>Real-Time Spatial Simulation</h2>
+            <div id="status-msg" style="color:var(--text-dim)">Ready to launch</div>
+        </div>
+
+        <div id="map-container">
+            <canvas id="mapCanvas"></canvas>
+        </div>
+
+        <div class="charts-row">
+            <div class="stat-card"><canvas id="priceChart"></canvas></div>
+            <div class="stat-card"><canvas id="bioChart"></canvas></div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        const canvas = document.getElementById('mapCanvas');
+        const ctx = canvas.getContext('2d');
+        let worldScale = 1;
+
+        // Colors
+        const COLORS = {
+            CAMPESINO: '#4ade80',
+            PANADERO: '#f87171',
+            ALMACENERO: '#fbbf24',
+            KING: '#a78bfa',
+            NOBLE: '#ec4899',
+            NODE: '#334155'
+        };
+
+        const NODES = {
+            "ALMACEN": [50, 49],
+            "PANADERIA": [49, 50],
+            "TABERNA": [51, 49],
+            "FUENTE": [50, 50],
+            "CAMPO_A": [15, 15],
+            "CAMPO_B": [85, 15],
+            "CAMPO_C": [50, 90],
+            "PALACIO": [50, 58]
+        };
+
+        // Charts
+        const priceChart = new Chart(document.getElementById('priceChart'), {
+            type: 'line',
+            data: { labels: [], datasets: [
+                { label: 'Wheat', borderColor: '#f59e0b', data: [] },
+                { label: 'Bread', borderColor: '#3b82f6', data: [] }
+            ]},
+            options: { maintainAspectRatio: false, scales: { y: { beginAtZero: false } } }
+        });
+
+        const bioChart = new Chart(document.getElementById('bioChart'), {
+            type: 'line',
+            data: { labels: [], datasets: [
+                { label: 'Avg Hunger', borderColor: '#f87171', data: [] },
+                { label: 'Avg Energy', borderColor: '#fbbf24', data: [] }
+            ]},
+            options: { maintainAspectRatio: false }
+        });
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            worldScale = Math.min(canvas.width, canvas.height) / 110;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function startSimulation() {
+            socket.emit('start_sim');
+        }
+
+        socket.on('status', data => {
+            document.getElementById('status-msg').innerText = data.msg;
+        });
+
+        socket.on('state_update', state => {
+            // Update UI
+            document.getElementById('time-val').innerText = `D${state.time.day} | T${state.time.tick}`;
+            document.getElementById('phase-badge').innerText = state.time.phase;
+            document.getElementById('price-trigo').innerText = state.economy.p_trigo;
+            document.getElementById('price-pan').innerText = state.economy.p_pan;
+
+            // Update Charts at EOD or every 50 ticks
+            if (state.time.tick % 50 === 0) {
+                const label = `D${state.time.day}:${state.time.tick}`;
+                priceChart.data.labels.push(label);
+                priceChart.data.datasets[0].data.push(state.economy.p_trigo);
+                priceChart.data.datasets[1].data.push(state.economy.p_pan);
+                
+                const avgHunger = state.agents.reduce((acc, a) => acc + a.stats.hunger, 0) / state.agents.length;
+                const avgEnergy = state.agents.reduce((acc, a) => acc + a.stats.energy, 0) / state.agents.length;
+                bioChart.data.labels.push(label);
+                bioChart.data.datasets[0].data.push(avgHunger);
+                bioChart.data.datasets[1].data.push(avgEnergy);
+
+                if (priceChart.data.labels.length > 20) {
+                    priceChart.data.labels.shift();
+                    priceChart.data.datasets.forEach(d => d.data.shift());
+                    bioChart.data.labels.shift();
+                    bioChart.data.datasets.forEach(d => d.data.shift());
+                }
+                priceChart.update();
+                bioChart.update();
+            }
+
+            drawMap(state.agents);
+        });
+
+        function drawMap(agents) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const offsetX = (canvas.width - 100 * worldScale) / 2;
+            const offsetY = (canvas.height - 100 * worldScale) / 2;
+
+            // Draw Grid
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 0.5;
+            for(let i=0; i<=100; i+=10) {
+                ctx.beginPath(); ctx.moveTo(offsetX + i*worldScale, offsetY); ctx.lineTo(offsetX + i*worldScale, offsetY + 100*worldScale); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(offsetX, offsetY + i*worldScale); ctx.lineTo(offsetX + 100*worldScale, offsetY + i*worldScale); ctx.stroke();
+            }
+
+            // Draw Nodes
+            for (let name in NODES) {
+                const [nx, ny] = NODES[name];
+                ctx.fillStyle = COLORS.NODE;
+                ctx.beginPath();
+                ctx.arc(offsetX + nx*worldScale, offsetY + (100-ny)*worldScale, 8, 0, Math.PI*2);
+                ctx.fill();
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px Inter';
+                ctx.fillText(name, offsetX + nx*worldScale + 10, offsetY + (100-ny)*worldScale);
+            }
+
+            // Draw Agents
+            agents.forEach(a => {
+                if (!a.status.is_alive) return;
+                const [ax, ay] = a.pos;
+                ctx.fillStyle = COLORS[a.guild.split('-')[0]] || '#fff';
+                ctx.beginPath();
+                ctx.arc(offsetX + ax*worldScale, offsetY + (100-ay)*worldScale, 4, 0, Math.PI*2);
+                ctx.fill();
+                
+                // Add tiny border
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                if (!a.status.is_awake) {
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '8px Arial';
+                    ctx.fillText('Zzz', offsetX + ax*worldScale + 5, offsetY + (100-ay)*worldScale - 5);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
