@@ -16,7 +16,7 @@ class Agent:
         
         # Stats (0-100)
         self.hp = 100.0
-        self.hunger = 500.0 if guild == "REY" else 80.0 # King is highly resilient
+        self.hunger = 80.0  # All agents start at the same satiety level
         self.thirst = 100.0   
         self.water_stock = 8.0 # Tank v5.2: 8 liters max
         self.energy = 100.0
@@ -41,6 +41,7 @@ class Agent:
         
         self.wealth = 50.0 
         self.investment_wealth = 0.0 
+        self.last_wealth_audit = 50.0 # Tracking for profit-based taxation v15.4
         
         # Fractional buffers for production (to instantiate full objects)
         self.trigo_buffer = 0.0
@@ -150,7 +151,7 @@ class Agent:
              if self.energy < 20 and phase != "ENTREGA_PAN":
                   # Prevent collapse by sleeping early if very tired
                   pass 
-            if self.guild.startswith("CAMPESINO") and self.total_wheat >= 25.0:
+            if self.guild.startswith("CAMPESINO") and self.total_wheat >= 10.0:
                 self.current_intention = "SELL_WHEAT"
                 self.target_pos = list(COORDS["PANADERIA"])
                 self.activity_log[self.current_intention] = self.activity_log.get(self.current_intention, 0) + 1
@@ -176,7 +177,7 @@ class Agent:
         w_start = 80 if is_storekeeper else self.work_start
         w_end = 380 if is_storekeeper else (self.work_start + self.work_duration)
         
-        if w_start <= tick < w_end:
+        if w_start <= tick < w_end and not (self.hunger < 35.0 and len(self.consumption_items) < 1):
             if is_storekeeper:
                  # Internal trade logic inside the warehouse
                  phase = time_system.get_phase()
@@ -184,7 +185,7 @@ class Agent:
                  self.target_pos = list(COORDS["ALMACEN"])
             elif self.guild.startswith("CAMPESINO"):
                  # Commute to bakery only if significant wheat lot is ready
-                 if self.total_wheat >= 25.0:
+                 if self.total_wheat >= 10.0:
                       self.current_intention = "SELL_WHEAT"
                       self.target_pos = list(COORDS["PANADERIA"])
                  else:
@@ -205,17 +206,16 @@ class Agent:
 
         # 4. FREE TIME MANAGEMENT (Survival Preparation)
         # Agents use this time to buy bread or drink water voluntarily
-        if self.guild != "REY":
-             # Preventative stock replenishment
-             # Buying earlier (70% satiety) to allow travel time
-             if (len(self.consumption_items) < 1 or self.hunger < 70.0) and self.wealth >= 110:
-                  self.current_intention = "BUY_BREAD"
-                  self.target_pos = list(COORDS["ALMACEN"])
-                  return
-             # Healthy eating limit for free time
-             if self.hunger < 40.0 and (len(self.consumption_items) > 0 or self.total_investment_bread > 0):
-                  self.current_intention = "EATING"
-                  return
+        # Preventative stock replenishment
+        # Buying earlier (70% satiety) to allow travel time
+        if (len(self.consumption_items) < 1 or self.hunger < 70.0) and self.wealth >= 10.0:
+             self.current_intention = "BUY_BREAD"
+             self.target_pos = list(COORDS["ALMACEN"])
+             return
+        # Healthy eating limit for free time
+        if self.hunger < 40.0 and (len(self.consumption_items) > 0 or self.total_investment_bread > 0):
+             self.current_intention = "EATING"
+             return
 
         # 5. IDLE / GO HOME
         self.current_intention = "IDLE"

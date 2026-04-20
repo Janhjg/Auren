@@ -27,9 +27,8 @@ class BehaviorSystem:
                     agent.hunger = min(100.0, agent.hunger + bread_item.satiety_value)
                 
                 # Atomic Action: Reset intention
-                if agent.guild not in ["ALMACENERO", "PANADERO"]:
-                    agent.current_intention = "IDLE"
-                    agent.target_pos = list(agent.pos)
+                agent.current_intention = "IDLE"
+                agent.target_pos = list(agent.pos)
                 continue
 
             if agent.current_intention == "DRINKING":

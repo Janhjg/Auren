@@ -12,12 +12,13 @@ from Game.data.constants import POPULATION, COORDS
 def bootstrap_simulation():
     engine = Engine()
     
-    # Sovereign Treasury & Population Liquidity (Total: 22400.00)
-    gold_rey = 11000.0
+    # Sovereign Treasury & Population Liquidity (Total: 25000.00)
+    # v15.10: Re-balanced for Higher Farmer Initial Buffer (300M)
+    gold_rey = 13800.0      # Reduced to balance the Farmer increase
     gold_noble = 3000.0     # 1500 each
-    gold_almacen = 1000.0
+    gold_almacen = 500.0
     gold_panadero = 2000.0  # 1000 each
-    gold_campesino = 284.0  # 284 each (x19 = 5400 approx)
+    gold_campesino = 300.0  # (v15.10) Immortal Buffer for liquidity
     
     # 1. Instantiate Agents
     all_agents = []
@@ -30,7 +31,7 @@ def bootstrap_simulation():
         
         a = Agent(f"FARMER-{i:02d}", "CAMPESINO", home)
         a.wealth = gold_campesino 
-        a.water_stock = random.uniform(2.0, 8.0) # Logistics Staggering (v7.6)
+        a.water_stock = random.uniform(2.0, 8.0) 
         a.investment_wealth = 0.0 
         all_agents.append(a)
     
@@ -52,34 +53,37 @@ def bootstrap_simulation():
     
     # Rey & Nobles
     k = Agent("KING-01", "REY", COORDS["PALACIO"])
-    k.wealth = 1000.0
-    k.investment_wealth = gold_rey - 1000.0
+    k.wealth = gold_rey
+    k.investment_wealth = 0.0
     all_agents.append(k)
     
     n1 = Agent("NOBLE-01", "NOBLE", (43, 54))
-    n1.wealth = 1000.0
+    n1.wealth = gold_noble / 2
     n1.water_stock = random.uniform(2.0, 8.0)
-    n1.investment_wealth = (gold_noble / 2) - 1000.0
+    n1.investment_wealth = 0.0
     all_agents.append(n1)
     
     n2 = Agent("NOBLE-02", "NOBLE", (57, 54))
-    n2.wealth = 1000.0
+    n2.wealth = gold_noble / 2
     n2.water_stock = random.uniform(2.0, 8.0)
-    n2.investment_wealth = (gold_noble / 2) - 1000.0
+    n2.investment_wealth = 0.0
     all_agents.append(n2)
 
     # 2. Universal Setup: Add to engine and give starting bread
     for a in all_agents:
-        # Stagger water stock v5.2.1: 5.0 to 8.0L to prevent congestion
+        # Stagger water stock 
         a.water_stock = 5.0 + random.random() * 3.0
         
-        # Everyone starts with 2 loaves of bread for survival
-        for _ in range(2):
+        # Everyone starts with exactly 3 loaves of bread (MAX Capacity)
+        for _ in range(3):
             a.consumption_items.append(Bread("SYSTEM"))
         
-        # Seed the Storekeeper with 15 commercial loaves to buffer Day 4 dawn
+        # Sync audit baseline
+        a.last_wealth_audit = a.wealth
+        
+        # Seed the Storekeeper with 40 commercial loaves (v15.11)
         if a.id == "STOREKEEPER-01":
-            for _ in range(15):
+            for _ in range(40):
                 a.investment_bread.append(Bread("SOVEREIGN_SEED"))
                 
         engine.add_agent(a)
@@ -96,7 +100,7 @@ def bootstrap_simulation():
     return engine, metrics_sys
 
 if __name__ == "__main__":
-    print("Initializing Auren v3.8 Discrete Resource Framework...")
+    print("Initialising Auren v15.10 Immortal Equilibrium...")
     engine, metrics = bootstrap_simulation()
     engine.run(max_ticks=550)
     print("\nSimulation Complete.")

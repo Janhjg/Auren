@@ -8,3 +8,7 @@ uvicorn
 python-multipart
 openai
 httpx
+flask
+flask-socketio
+eventlet
+pytest

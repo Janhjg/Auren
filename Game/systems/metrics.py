@@ -27,11 +27,21 @@ class MetricsSystem:
         snapshot = {
             "day": day,
             "population": len(alive_agents),
-            "avg_hunger": sum(a.hunger for a in alive_agents) / len(alive_agents) if alive_agents else 0,
-            "total_gold_circulation": total_gold,
-            "price_trigo": economy_system.p_trigo,
-            "price_pan": economy_system.p_pan_retail,
+            "avg_hunger": round(sum(a.hunger for a in alive_agents) / len(alive_agents), 2) if alive_agents else 0,
+            "total_gold_circulation": round(total_gold, 2),
+            "price_trigo": round(economy_system.p_trigo, 2),
+            "price_pan": round(economy_system.p_pan_retail, 2),
             "total_bread_inventory": sum(len(a.consumption_items) + a.total_investment_bread for a in agents),
             "total_wheat_inventory": sum(a.total_wheat for a in agents)
         }
         self.history.append(snapshot)
+
+    def save_to_file(self, filepath: str):
+        """Persists the collected history to a JSON file."""
+        import json
+        try:
+            with open(filepath, 'w', encoding='utf-8') as f:
+                json.dump(self.history, f, indent=4)
+            print(f"Metrics history saved to {filepath}")
+        except Exception as e:
+            print(f"Error saving metrics: {e}")

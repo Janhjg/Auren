@@ -1,0 +1,1189 @@
+{
+  "summary": {
+    "days_simulated": 10000,
+    "final_population": 25,
+    "initial_gold": 25000.0,
+    "final_gold": 25000.0,
+    "gold_integrity": true,
+    "average_survival": 1.0
+  },
+  "final_state": [
+    {
+      "id": "FARMER-01",
+      "guild": "CAMPESINO",
+      "wealth": 240.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-02",
+      "guild": "CAMPESINO",
+      "wealth": 240.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-03",
+      "guild": "CAMPESINO",
+      "wealth": 240.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-04",
+      "guild": "CAMPESINO",
+      "wealth": 240.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-05",
+      "guild": "CAMPESINO",
+      "wealth": 240.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-06",
+      "guild": "CAMPESINO",
+      "wealth": 240.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-07",
+      "guild": "CAMPESINO",
+      "wealth": 260.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-08",
+      "guild": "CAMPESINO",
+      "wealth": 260.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-09",
+      "guild": "CAMPESINO",
+      "wealth": 260.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-10",
+      "guild": "CAMPESINO",
+      "wealth": 260.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-11",
+      "guild": "CAMPESINO",
+      "wealth": 260.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-12",
+      "guild": "CAMPESINO",
+      "wealth": 260.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-13",
+      "guild": "CAMPESINO",
+      "wealth": 268.2,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-14",
+      "guild": "CAMPESINO",
+      "wealth": 265.6,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-15",
+      "guild": "CAMPESINO",
+      "wealth": 265.6,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-16",
+      "guild": "CAMPESINO",
+      "wealth": 265.6,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-17",
+      "guild": "CAMPESINO",
+      "wealth": 260.5,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-18",
+      "guild": "CAMPESINO",
+      "wealth": 260.5,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "FARMER-19",
+      "guild": "CAMPESINO",
+      "wealth": 270.7,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "BAKER-01",
+      "guild": "PANADERO",
+      "wealth": 340.0,
+      "hunger": 38.2,
+      "debt": 3136.0
+    },
+    {
+      "id": "BAKER-02",
+      "guild": "PANADERO",
+      "wealth": 340.0,
+      "hunger": 38.2,
+      "debt": 3087.2
+    },
+    {
+      "id": "STOREKEEPER-01",
+      "guild": "ALMACENERO",
+      "wealth": 500.0,
+      "hunger": 38.2,
+      "debt": 1956.5
+    },
+    {
+      "id": "KING-01",
+      "guild": "REY",
+      "wealth": 8685.5,
+      "hunger": 38.2,
+      "debt": 0.0
+    },
+    {
+      "id": "NOBLE-01",
+      "guild": "NOBLE",
+      "wealth": 308.8,
+      "hunger": 21.4,
+      "debt": 0.0
+    },
+    {
+      "id": "NOBLE-02",
+      "guild": "NOBLE",
+      "wealth": 540.0,
+      "hunger": 38.2,
+      "debt": 0.0
+    }
+  ],
+  "daily_metrics_subsample": [
+    {
+      "day": 1,
+      "population": 25,
+      "avg_hunger": 0.39,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 60.0,
+      "total_bread_inventory": 129,
+      "total_wheat_inventory": 99
+    },
+    {
+      "day": 101,
+      "population": 25,
+      "avg_hunger": 48.43,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 208,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 201,
+      "population": 25,
+      "avg_hunger": 77.43,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 277,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 301,
+      "population": 25,
+      "avg_hunger": 46.4,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 393,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 401,
+      "population": 25,
+      "avg_hunger": 75.4,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 451,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 501,
+      "population": 25,
+      "avg_hunger": 44.37,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 577,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 601,
+      "population": 25,
+      "avg_hunger": 73.37,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 625,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 701,
+      "population": 25,
+      "avg_hunger": 42.34,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 761,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 801,
+      "population": 25,
+      "avg_hunger": 71.34,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 799,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 901,
+      "population": 25,
+      "avg_hunger": 40.31,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 945,
+      "total_wheat_inventory": 110
+    },
+    {
+      "day": 1001,
+      "population": 25,
+      "avg_hunger": 69.31,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 973,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 1101,
+      "population": 25,
+      "avg_hunger": 38.28,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1130,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 1201,
+      "population": 25,
+      "avg_hunger": 67.28,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1147,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 1301,
+      "population": 25,
+      "avg_hunger": 35.45,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1309,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 1401,
+      "population": 25,
+      "avg_hunger": 65.25,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1321,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 1501,
+      "population": 25,
+      "avg_hunger": 36.62,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1482,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 1601,
+      "population": 25,
+      "avg_hunger": 63.22,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1494,
+      "total_wheat_inventory": 107
+    },
+    {
+      "day": 1701,
+      "population": 25,
+      "avg_hunger": 34.59,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1656,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 1801,
+      "population": 25,
+      "avg_hunger": 61.19,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1670,
+      "total_wheat_inventory": 110
+    },
+    {
+      "day": 1901,
+      "population": 25,
+      "avg_hunger": 32.56,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1830,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 2001,
+      "population": 25,
+      "avg_hunger": 59.16,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 1855,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 2101,
+      "population": 25,
+      "avg_hunger": 30.53,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2004,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 2201,
+      "population": 25,
+      "avg_hunger": 57.13,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2039,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 2301,
+      "population": 25,
+      "avg_hunger": 28.5,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2178,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 2401,
+      "population": 25,
+      "avg_hunger": 55.1,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2224,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 2501,
+      "population": 25,
+      "avg_hunger": 26.47,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2351,
+      "total_wheat_inventory": 107
+    },
+    {
+      "day": 2601,
+      "population": 25,
+      "avg_hunger": 53.07,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2408,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 2701,
+      "population": 25,
+      "avg_hunger": 24.44,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2525,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 2801,
+      "population": 25,
+      "avg_hunger": 51.04,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2592,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 2901,
+      "population": 25,
+      "avg_hunger": 22.41,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2699,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 3001,
+      "population": 25,
+      "avg_hunger": 49.01,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2767,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 3101,
+      "population": 25,
+      "avg_hunger": 78.01,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2828,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 3201,
+      "population": 25,
+      "avg_hunger": 46.98,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2930,
+      "total_wheat_inventory": 112
+    },
+    {
+      "day": 3301,
+      "population": 25,
+      "avg_hunger": 75.98,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 2980,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 3401,
+      "population": 25,
+      "avg_hunger": 44.95,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3095,
+      "total_wheat_inventory": 111
+    },
+    {
+      "day": 3501,
+      "population": 25,
+      "avg_hunger": 73.95,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3133,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 3601,
+      "population": 25,
+      "avg_hunger": 42.92,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3260,
+      "total_wheat_inventory": 110
+    },
+    {
+      "day": 3701,
+      "population": 25,
+      "avg_hunger": 71.92,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3285,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 3801,
+      "population": 25,
+      "avg_hunger": 40.89,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3425,
+      "total_wheat_inventory": 109
+    },
+    {
+      "day": 3901,
+      "population": 25,
+      "avg_hunger": 69.89,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3438,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 4001,
+      "population": 25,
+      "avg_hunger": 38.86,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3590,
+      "total_wheat_inventory": 108
+    },
+    {
+      "day": 4101,
+      "population": 25,
+      "avg_hunger": 67.86,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3591,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 4201,
+      "population": 25,
+      "avg_hunger": 36.83,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3753,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 4301,
+      "population": 25,
+      "avg_hunger": 65.83,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3743,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 4401,
+      "population": 25,
+      "avg_hunger": 37.2,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3904,
+      "total_wheat_inventory": 109
+    },
+    {
+      "day": 4501,
+      "population": 25,
+      "avg_hunger": 63.8,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 3896,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 4601,
+      "population": 25,
+      "avg_hunger": 35.17,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4057,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 4701,
+      "population": 25,
+      "avg_hunger": 61.77,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4049,
+      "total_wheat_inventory": 107
+    },
+    {
+      "day": 4801,
+      "population": 25,
+      "avg_hunger": 33.14,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4209,
+      "total_wheat_inventory": 111
+    },
+    {
+      "day": 4901,
+      "population": 25,
+      "avg_hunger": 59.74,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4212,
+      "total_wheat_inventory": 108
+    },
+    {
+      "day": 5001,
+      "population": 25,
+      "avg_hunger": 31.11,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4363,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 5101,
+      "population": 25,
+      "avg_hunger": 57.71,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4377,
+      "total_wheat_inventory": 107
+    },
+    {
+      "day": 5201,
+      "population": 25,
+      "avg_hunger": 29.08,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4515,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 5301,
+      "population": 25,
+      "avg_hunger": 55.68,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4542,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 5401,
+      "population": 25,
+      "avg_hunger": 27.05,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4668,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 5501,
+      "population": 25,
+      "avg_hunger": 53.65,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4707,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 5601,
+      "population": 25,
+      "avg_hunger": 25.02,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4821,
+      "total_wheat_inventory": 99
+    },
+    {
+      "day": 5701,
+      "population": 25,
+      "avg_hunger": 51.62,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4871,
+      "total_wheat_inventory": 112
+    },
+    {
+      "day": 5801,
+      "population": 25,
+      "avg_hunger": 22.99,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 4973,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 5901,
+      "population": 25,
+      "avg_hunger": 49.59,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5036,
+      "total_wheat_inventory": 111
+    },
+    {
+      "day": 6001,
+      "population": 25,
+      "avg_hunger": 78.59,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5102,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 6101,
+      "population": 25,
+      "avg_hunger": 47.56,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5201,
+      "total_wheat_inventory": 110
+    },
+    {
+      "day": 6201,
+      "population": 25,
+      "avg_hunger": 76.56,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5254,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 6301,
+      "population": 25,
+      "avg_hunger": 45.53,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5366,
+      "total_wheat_inventory": 109
+    },
+    {
+      "day": 6401,
+      "population": 25,
+      "avg_hunger": 74.53,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5407,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 6501,
+      "population": 25,
+      "avg_hunger": 43.5,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5531,
+      "total_wheat_inventory": 108
+    },
+    {
+      "day": 6601,
+      "population": 25,
+      "avg_hunger": 72.5,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5560,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 6701,
+      "population": 25,
+      "avg_hunger": 41.47,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5696,
+      "total_wheat_inventory": 107
+    },
+    {
+      "day": 6801,
+      "population": 25,
+      "avg_hunger": 70.47,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5712,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 6901,
+      "population": 25,
+      "avg_hunger": 39.44,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5861,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 7001,
+      "population": 25,
+      "avg_hunger": 68.44,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 5865,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 7101,
+      "population": 25,
+      "avg_hunger": 37.41,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6026,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 7201,
+      "population": 25,
+      "avg_hunger": 66.41,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6018,
+      "total_wheat_inventory": 99
+    },
+    {
+      "day": 7301,
+      "population": 25,
+      "avg_hunger": 37.78,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6179,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 7401,
+      "population": 25,
+      "avg_hunger": 64.38,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6170,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 7501,
+      "population": 25,
+      "avg_hunger": 35.75,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6332,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 7601,
+      "population": 25,
+      "avg_hunger": 62.35,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6323,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 7701,
+      "population": 25,
+      "avg_hunger": 33.72,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6484,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 7801,
+      "population": 25,
+      "avg_hunger": 60.32,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6483,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 7901,
+      "population": 25,
+      "avg_hunger": 31.69,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6637,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 8001,
+      "population": 25,
+      "avg_hunger": 58.29,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6648,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 8101,
+      "population": 25,
+      "avg_hunger": 29.66,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6790,
+      "total_wheat_inventory": 99
+    },
+    {
+      "day": 8201,
+      "population": 25,
+      "avg_hunger": 56.26,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6812,
+      "total_wheat_inventory": 112
+    },
+    {
+      "day": 8301,
+      "population": 25,
+      "avg_hunger": 27.63,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6942,
+      "total_wheat_inventory": 104
+    },
+    {
+      "day": 8401,
+      "population": 25,
+      "avg_hunger": 54.23,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 6977,
+      "total_wheat_inventory": 111
+    },
+    {
+      "day": 8501,
+      "population": 25,
+      "avg_hunger": 25.6,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7095,
+      "total_wheat_inventory": 101
+    },
+    {
+      "day": 8601,
+      "population": 25,
+      "avg_hunger": 52.2,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7142,
+      "total_wheat_inventory": 110
+    },
+    {
+      "day": 8701,
+      "population": 25,
+      "avg_hunger": 23.57,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7247,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 8801,
+      "population": 25,
+      "avg_hunger": 50.17,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7307,
+      "total_wheat_inventory": 109
+    },
+    {
+      "day": 8901,
+      "population": 25,
+      "avg_hunger": 79.17,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7376,
+      "total_wheat_inventory": 103
+    },
+    {
+      "day": 9001,
+      "population": 25,
+      "avg_hunger": 48.14,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7472,
+      "total_wheat_inventory": 108
+    },
+    {
+      "day": 9101,
+      "population": 25,
+      "avg_hunger": 77.14,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7529,
+      "total_wheat_inventory": 100
+    },
+    {
+      "day": 9201,
+      "population": 25,
+      "avg_hunger": 46.11,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7637,
+      "total_wheat_inventory": 107
+    },
+    {
+      "day": 9301,
+      "population": 25,
+      "avg_hunger": 75.11,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7681,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 9401,
+      "population": 25,
+      "avg_hunger": 44.08,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7802,
+      "total_wheat_inventory": 106
+    },
+    {
+      "day": 9501,
+      "population": 25,
+      "avg_hunger": 73.08,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7834,
+      "total_wheat_inventory": 102
+    },
+    {
+      "day": 9601,
+      "population": 25,
+      "avg_hunger": 42.05,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7967,
+      "total_wheat_inventory": 105
+    },
+    {
+      "day": 9701,
+      "population": 25,
+      "avg_hunger": 71.05,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 7987,
+      "total_wheat_inventory": 99
+    },
+    {
+      "day": 9801,
+      "population": 25,
+      "avg_hunger": 40.02,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 8131,
+      "total_wheat_inventory": 112
+    },
+    {
+      "day": 9901,
+      "population": 25,
+      "avg_hunger": 69.02,
+      "total_gold_circulation": 25000.0,
+      "price_trigo": 5.0,
+      "price_pan": 40.0,
+      "total_bread_inventory": 8139,
+      "total_wheat_inventory": 104
+    }
+  ]
+}

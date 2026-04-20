@@ -32,9 +32,9 @@ class Engine:
         # 2. Check for Start of Day (Audit Priority)
         # We do this at Tick 0 BEFORE system updates to ensure prices/wealth are ready
         if self.time.tick == 0 and self.time.day > 1:
-            economy_sys = next((s for s in self.systems if type(s).__name__ == "EconomySystem"), None)
-            if economy_sys:
-                economy_sys.perform_midnight_audit(self.agents)
+            for s in self.systems:
+                if hasattr(s, "perform_midnight_audit"):
+                    s.perform_midnight_audit(self.agents)
             
             # Emit Metrics event AFTER audit
             bus.emit("END_OF_DAY", {"day": self.time.day - 1, "agents": self.agents})

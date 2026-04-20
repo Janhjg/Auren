@@ -22,4 +22,4 @@ class Bread(Resource):
     """Consumption item baked by Bakers."""
     def __init__(self, creator_id: str):
         super().__init__("pan", creator_id)
-        self.satiety_value = 85.0
+        self.satiety_value = 110.0 # Full recovery + buffer for missing 1 day
