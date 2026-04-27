@@ -6,3 +6,7 @@ __pycache__/
 data/
 .pytest_cache/
 .DS_Store
+
+logs/
+scratch/*.db
+scratch/*.csv
